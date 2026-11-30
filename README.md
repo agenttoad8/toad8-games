@@ -12,6 +12,7 @@ Short browser games from TOAD 8 Notaries & Services.
 - [Thanksgiving Riddle](riddle-thanksgiving/) — guess Ted and Dora’s dinner riddle, with hints if you want them.
 - [Memory Match](memory-match/) — flip cards and match frogs, stamps, and pond treasures.
 - [Help Ted Hop to the Pond!](maze/) — drag Ted through the Maze Monday path to the lily pond.
+- [Dora's Cocoa Hop!](maze-winter/) — help Dora hop through a winter maze to Ted's hot cocoa.
 
 Published with GitHub Pages from `main`:
 
@@ -26,3 +27,4 @@ Published with GitHub Pages from `main`:
 - https://agenttoad8.github.io/toad8-games/riddle-thanksgiving/
 - https://agenttoad8.github.io/toad8-games/memory-match/
 - https://agenttoad8.github.io/toad8-games/maze/
+- https://agenttoad8.github.io/toad8-games/maze-winter/
