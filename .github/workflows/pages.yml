@@ -30,7 +30,7 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/emoji-puzzle _site/riddle-thanksgiving
+          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/riddle-thanksgiving
           cp index.html og.png .nojekyll _site/
           cp frog-pond/index.html _site/frog-pond/index.html
           cp find-the-frogs/index.html find-the-frogs/board.png _site/find-the-frogs/
@@ -42,6 +42,7 @@ jobs:
           cp riddle-thanksgiving/index.html riddle-thanksgiving/room.jpg riddle-thanksgiving/fredoka.woff2 _site/riddle-thanksgiving/
           cp memory-match/index.html _site/memory-match/index.html
           cp maze/index.html _site/maze/index.html
+          cp maze-winter/index.html maze-winter/maze-2026-11-30.json maze-winter/rubik-latin.woff2 maze-winter/OFL.txt _site/maze-winter/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
