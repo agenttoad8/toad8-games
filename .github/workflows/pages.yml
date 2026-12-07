@@ -30,13 +30,14 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/riddle-thanksgiving
+          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/emoji-puzzle-winter _site/riddle-thanksgiving
           cp index.html og.png .nojekyll _site/
           cp frog-pond/index.html _site/frog-pond/index.html
           cp find-the-frogs/index.html find-the-frogs/board.png _site/find-the-frogs/
           cp spot-the-difference/index.html spot-the-difference/picnic.png _site/spot-the-difference/
           cp spot-the-difference-fall/index.html spot-the-difference-fall/fall.png _site/spot-the-difference-fall/
           cp emoji-puzzle/index.html emoji-puzzle/meadow.jpg _site/emoji-puzzle/
+          cp emoji-puzzle-winter/index.html emoji-puzzle-winter/snow.jpg emoji-puzzle-winter/facebook.png emoji-puzzle-winter/fredoka.woff2 _site/emoji-puzzle-winter/
           cp word-scramble/index.html _site/word-scramble/index.html
           cp word-scramble-thanksgiving/index.html word-scramble-thanksgiving/harvest.jpg word-scramble-thanksgiving/fredoka.woff2 _site/word-scramble-thanksgiving/
           cp riddle-thanksgiving/index.html riddle-thanksgiving/room.jpg riddle-thanksgiving/fredoka.woff2 _site/riddle-thanksgiving/

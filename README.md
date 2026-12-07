@@ -13,6 +13,7 @@ Short browser games from TOAD 8 Notaries & Services.
 - [Memory Match](memory-match/) — flip cards and match frogs, stamps, and pond treasures.
 - [Help Ted Hop to the Pond!](maze/) — drag Ted through the Maze Monday path to the lily pond.
 - [Dora's Cocoa Hop!](maze-winter/) — help Dora hop through a winter maze to Ted's hot cocoa.
+- [Winter Emoji Puzzle](emoji-puzzle-winter/) — guess winter, holiday, and notary words from emoji clues.
 
 Published with GitHub Pages from `main`:
 
@@ -28,3 +29,4 @@ Published with GitHub Pages from `main`:
 - https://agenttoad8.github.io/toad8-games/memory-match/
 - https://agenttoad8.github.io/toad8-games/maze/
 - https://agenttoad8.github.io/toad8-games/maze-winter/
+- https://agenttoad8.github.io/toad8-games/emoji-puzzle-winter/
