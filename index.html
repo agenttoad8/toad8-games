@@ -116,6 +116,31 @@
   }
   .game:active .play { transform: translateY(2px); box-shadow: 0 3px 0 #e25595; }
   .games { display: flex; flex-direction: column; gap: 16px; }
+  .lane, .more {
+    margin: 6px 0 0;
+    font-size: clamp(28px, 7vw, 40px);
+    line-height: 1.05;
+    color: #128a3d;
+  }
+  .lane { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: var(--blue);
+    border-radius: 16px;
+    padding: 4px 8px 5px;
+    box-shadow: 0 4px 0 #146fba;
+    line-height: 0;
+  }
+  .mark img { width: 64px; height: auto; display: block; }
+  .lane-lead {
+    margin: -6px 0 2px;
+    color: #17628f;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .more { margin-top: 8px; font-size: clamp(22px, 5.5vw, 30px); }
   footer {
     margin-top: auto;
     background: var(--blue);
@@ -134,6 +159,39 @@
     <h1>TOAD 8 <span>Brain Games</span></h1>
     <p class="lead">Little games you can open from a link. Nothing to install — just tap and play.</p>
     <div class="games">
+      <h2 class="lane"><span class="mark"><img src="logo.png" width="135" height="84" alt=""></span> Loan Signing Pro</h2>
+      <p class="lane-lead">Loan-signing know-how for notaries, escrow, and lenders.</p>
+      <a class="game" href="loan-quiz/">
+        <p class="eyebrow">Four questions</p>
+        <h2>Loan Docs Quiz</h2>
+        <p>The note, the deed of trust, the 1003, and the Closing Disclosure.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="game" href="loan-match/">
+        <p class="eyebrow">Pair them</p>
+        <h2>Match the Loan Doc</h2>
+        <p>Match documents A–E to the job each one does.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="game" href="loan-spot-the-error/">
+        <p class="eyebrow">Find four</p>
+        <h2>Spot the Error</h2>
+        <p>What your notary should catch before the package ships.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="game" href="loan-right-to-cancel/">
+        <p class="eyebrow">Thursday signing</p>
+        <h2>Right to Cancel Trivia</h2>
+        <p>A primary-home refinance. When does the right to cancel end?</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="game" href="loan-word-scramble/">
+        <p class="eyebrow">Six terms</p>
+        <h2>Loan Signing Word Scramble</h2>
+        <p>Unscramble closing words. Hints are there if you want them.</p>
+        <span class="play">Play</span>
+      </a>
+      <h2 class="more">More brain games</h2>
       <a class="game" href="frog-pond/">
         <p class="eyebrow">Pond hop</p>
         <h2>Help the frog home!</h2>

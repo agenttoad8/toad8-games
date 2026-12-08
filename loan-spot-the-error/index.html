@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007ae6">
+<title>What your notary should catch before the package ships · TOAD 8</title>
+<meta name="description" content="Find four mistakes on a fictional deed page and sample ID. A brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="What your notary should catch before the package ships · TOAD 8">
+<meta property="og:description" content="Spot the Error. Four mistakes are hiding on a fictional page and ID card.">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/loan-spot-the-error/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/loan-spot-the-error/facebook.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Fictional deed of trust page labeled not a real document, with a sample ID. Find four mistakes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What your notary should catch before the package ships · TOAD 8">
+<meta name="twitter:description" content="Spot the Error. Four mistakes are hiding on a fictional page and ID card.">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/loan-spot-the-error/facebook.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root { --green: #2ea043; --blue: #007ae6; --pink: #ec4899; --ink: #1c4332; --navy: #1e4678; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 500; color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+      linear-gradient(180deg, #f8efe2 0%, #f7fbff 40%, #e7f8ee 100%);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; text-align: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: #fff; box-shadow: 0 1px 0 rgba(0,122,230,.08);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo-chip { display: inline-flex; background: var(--blue); border-radius: 12px; padding: 3px 7px 4px; line-height: 0; }
+  .logo-chip img { height: 34px; width: auto; display: block; }
+  .home { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+  h1 { margin: 2px 0 0; font-size: clamp(26px, 6.2vw, 40px); line-height: 1.05; font-weight: 700; color: var(--green); }
+  .sub { margin: 4px auto 0; max-width: 28em; color: var(--blue); font-size: 15px; font-weight: 600; }
+  .score { margin: 2px 0 0; font-weight: 700; font-size: 20px; color: var(--blue); }
+  .banner {
+    width: min(960px, calc(100% - 28px)); height: clamp(120px, 28vw, 180px); margin: 10px auto 0;
+    border-radius: 24px; background: #e7d3b0 url("banner.jpg") 78% 42% / cover no-repeat;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 8px 0 rgba(0,122,230,.12);
+  }
+  main { width: min(960px, 100%); margin: 0 auto; padding: 12px 14px 28px; flex: 1; }
+  .fiction {
+    margin: 0 0 8px; text-align: center; font-weight: 700; letter-spacing: .03em;
+    color: #9f1239; font-size: 13px;
+  }
+  .swipe { margin: 0 0 8px; text-align: center; color: var(--navy); font-weight: 600; font-size: 14px; }
+  .tools { display: flex; justify-content: center; gap: 8px; margin: 0 0 10px; }
+  #reveal, #again, #share, #reveal-yes, #reveal-no {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    border-radius: 999px; min-height: 48px;
+  }
+  #reveal { background: var(--pink); color: #fff; padding: 10px 20px; box-shadow: 0 4px 0 #c7337e; }
+  #reveal:disabled { opacity: .55; box-shadow: none; cursor: default; }
+  .viewer {
+    overflow: auto; max-width: 100%; border-radius: 22px; border: 4px solid #fff;
+    outline: 3px solid var(--pink); background: #f3e6d2; box-shadow: 0 8px 0 rgba(0,122,230,.12);
+    -webkit-overflow-scrolling: touch;
+  }
+  .sheet { position: relative; width: max(100%, 600px); }
+  .sheet img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+  .hot {
+    position: absolute; padding: 0; margin: 0; border: 0; background: transparent;
+    min-height: 0; min-width: 0; border-radius: 8px; cursor: pointer;
+  }
+  .hot:focus-visible { outline: 3px solid var(--blue); background: rgba(0,122,230,.16); }
+  .hot:active { transform: none; }
+  .ring {
+    position: absolute; border: 3px solid var(--pink); border-radius: 10px; pointer-events: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.9);
+  }
+  .ring b {
+    position: absolute; top: -14px; right: -14px; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--pink); color: #fff; font-size: 15px;
+    border: 2px solid #fff;
+  }
+  .finds { margin-top: 12px; }
+  .find {
+    background: #fff; border-radius: 18px; padding: 12px 14px; margin-top: 10px;
+    border: 3px solid #fff; outline: 3px solid var(--green);
+  }
+  .find.revealed { outline-color: var(--blue); }
+  .find h2 { margin: 0 0 4px; font-size: 18px; color: var(--green); }
+  .find.revealed h2 { color: var(--blue); }
+  .find p { margin: 0; font-weight: 600; color: var(--navy); line-height: 1.35; }
+  .bonus {
+    margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: #e8f4ff;
+    color: var(--navy); font-weight: 600; line-height: 1.35;
+  }
+  .bonus[hidden] { display: none; }
+  .share { margin: 16px 0 0; text-align: center; }
+  #share { background: var(--blue); color: #fff; font-size: 17px; padding: 10px 22px; box-shadow: 0 4px 0 rgba(0,90,170,.35); }
+  .tagline { margin: 10px 0 0; font-weight: 700; color: var(--blue); }
+  .share-status { min-height: 1.2em; margin: 4px 0 0; font-weight: 700; color: var(--green); }
+  .fb { margin: 12px 0 0; text-align: center; }
+  .fb a { color: var(--blue); font-weight: 700; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  button:active:not(:disabled) { transform: translateY(2px); }
+  footer {
+    margin-top: auto; background: var(--blue); color: #fff; text-align: center;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.25);
+  }
+  .foot-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .foot-brand img { height: 46px; width: auto; }
+  .foot-brand p { margin: 0; font-weight: 700; font-size: clamp(16px, 4vw, 22px); }
+  .fine { margin: 8px auto 0; max-width: 36em; font-size: 13px; font-weight: 500; line-height: 1.35; color: #e7f4ff; }
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(197,236,255,.84);
+  }
+  .overlay[hidden] { display: none; }
+  .dialog {
+    width: min(420px, 100%); background: #fff; border-radius: 28px; padding: 22px 18px 18px; text-align: center;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 12px 0 rgba(0,122,230,.18);
+  }
+  .dialog h2 { margin: 0 0 8px; color: var(--green); font-size: clamp(24px, 6vw, 32px); line-height: 1.15; }
+  .dialog p { margin: 0 0 14px; color: var(--blue); font-weight: 600; }
+  #reveal-yes, #again { background: var(--pink); color: #fff; font-size: 18px; padding: 12px 22px; box-shadow: 0 5px 0 #c7337e; }
+  #reveal-no { background: #fff; color: var(--blue); font-size: 16px; padding: 10px 18px; margin-top: 8px; box-shadow: 0 3px 0 rgba(0,122,230,.28); }
+  @media (min-width: 800px) { .swipe { display: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="logo-chip"><img src="../logo.png" width="135" height="84" alt=""></span>
+      <a class="home" href="../">All games</a>
+    </div>
+    <h1>Spot the Error!</h1>
+    <p class="sub">What your notary should catch before the package ships</p>
+    <p class="score" id="count" aria-live="polite">Found 0/4</p>
+  </header>
+  <div class="banner" role="img" aria-label="Ted, a green frog with glasses, looks through a magnifying glass while Dora, a green frog with auburn hair, holds a pen at a wooden desk."></div>
+  <main>
+    <p class="fiction">FICTIONAL EXAMPLE · NOT A REAL DOCUMENT</p>
+    <p class="swipe">Swipe across the page, then tap a mistake on the page or the ID card.</p>
+    <div class="tools"><button type="button" id="reveal">Reveal</button></div>
+    <div class="viewer" id="viewer">
+      <div class="sheet" id="sheet">
+        <img src="facebook.png" width="1080" height="1080" alt="Fictional deed of trust, page 4 of 12, and a sample state ID. The page is labeled FICTIONAL EXAMPLE · NOT A REAL DOCUMENT. Find four mistakes.">
+      </div>
+    </div>
+    <div class="finds" id="finds" aria-live="polite"></div>
+    <p class="bonus" id="bonus" hidden></p>
+    <section class="share">
+      <button type="button" id="share">Share this game</button>
+      <p class="tagline">Tag a notary friend who'd ace this.</p>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </section>
+    <p class="fb"><a href="facebook.png" target="_blank" rel="noopener">See the Facebook version</a></p>
+  </main>
+  <footer>
+    <div class="foot-brand">
+      <img src="../logo.png" width="135" height="84" alt="">
+      <p>TOAD 8 Notaries &amp; Services</p>
+    </div>
+    <p class="fine">For education only. Always follow your lender's closing instructions and your state's notary laws.</p>
+  </footer>
+  <div class="overlay" id="confirm" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Reveal the rest?</h2>
+      <p>This shows the mistakes you have not found yet.</p>
+      <button type="button" id="reveal-yes">Reveal</button>
+      <button type="button" id="reveal-no">Keep looking</button>
+    </div>
+  </div>
+  <div class="overlay" id="win" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <h2 id="win-title">You caught all four!</h2>
+      <p>That package stays on the desk until those four are fixed.</p>
+      <button type="button" id="again">Play again</button>
+    </div>
+  </div>
+<script>
+(function () {
+  var S = 1080;
+  // Ring boxes are the ones named in g3_spot.py: name, date, stamp, init, and id.
+  // The year line is the second wrapped line of the acknowledgment in that same script,
+  // so the 2026 is tappable too. Name and id count as one mistake.
+  var FINDS = [
+    {
+      id: "init", n: "1",
+      why: "TWlzc2VkIGluaXRpYWwg4oCUIHRoZSAiQm9ycm93ZXIgaW5pdGlhbHMiIGJveCBvbiBwYWdlIDQgaXMgYmxhbmsu",
+      spots: [
+        { label: "Borrower initials box", ring: [196, 769, 302, 823], hit: [168, 748, 330, 844] }
+      ]
+    },
+    {
+      id: "date", n: "2",
+      why: "V3JvbmcgZGF0ZSDigJQgdGhlIHNpZ25hdHVyZSBpcyBkYXRlZCAxMi8wOS8yMDI1LCBidXQgdGhlIG5vdGFyaWFsIGNlcnRpZmljYXRlIHNheXMgRGVjZW1iZXIgOSwgMjAyNiAod3JvbmcgeWVhcjsgZGF0ZXMgbXVzdCBiZSBhY2N1cmF0ZSBhbmQgY29uc2lzdGVudCku",
+      spots: [
+        { label: "Date signed", ring: [418, 416, 630, 470], hit: [400, 396, 656, 492] },
+        { label: "Year in the acknowledgment", ring: [64, 576, 410, 606], hit: [40, 548, 424, 640] }
+      ]
+    },
+    {
+      id: "name", n: "3",
+      why: "TmFtZSBkb2Vzbid0IG1hdGNoIElEIOKAlCB0aGUgZG9jdW1lbnQgc2F5cyAiTGlseXBhZCIsIHRoZSBJRCBzYXlzICJMaWx5cG9uZCIuIFN0b3AgYW5kIHJlc29sdmUgYmVmb3JlIG5vdGFyaXppbmcu",
+      spots: [
+        { label: "Printed borrower name", ring: [44, 470, 234, 496], hit: [30, 444, 370, 518] },
+        { label: "Name on the sample ID", ring: [138, 872, 372, 904], hit: [108, 848, 384, 932] }
+      ]
+    },
+    {
+      id: "stamp", n: "4",
+      why: "TWlzc2luZyBub3Rhcnkgc3RhbXAg4oCUIHRoZSBjZXJ0aWZpY2F0ZSdzIHN0YW1wIGJveCBpcyBlbXB0eS4gV2FzaGluZ3RvbiByZXF1aXJlcyBhbiBvZmZpY2lhbCBzdGFtcCBvbiB0aGUgY2VydGlmaWNhdGUgZm9yIGEgdGFuZ2libGUgcmVjb3JkIChSQ1cgNDIuNDUuMTMwKDIpKGEpKS4=",
+      spots: [
+        { label: "Notary stamp box", ring: [436, 530, 608, 706], hit: [432, 518, 624, 720] }
+      ]
+    }
+  ];
+  var BONUS = "QSBXQSBqb3VybmFsIGVudHJ5IGlzIHJlcXVpcmVkIGZvciBldmVyeSBub3RhcmlhbCBhY3QgKFJDVyA0Mi40NS4xODApLCB0aGVuIHNjYW5iYWNrIGFuZCByZXR1cm4gcGVyIHRoZSBjbG9zaW5nIGluc3RydWN0aW9ucy4=";
+  var sheet = document.getElementById("sheet");
+  var findsEl = document.getElementById("finds");
+  var countEl = document.getElementById("count");
+  var bonusEl = document.getElementById("bonus");
+  var revealBtn = document.getElementById("reveal");
+  var confirmBox = document.getElementById("confirm");
+  var win = document.getElementById("win");
+  var state = {};
+  var found = 0;
+  var usedReveal = false;
+
+  function pct(box) {
+    return "left:" + (box[0] / S * 100) + "%;top:" + (box[1] / S * 100) + "%;width:" + ((box[2] - box[0]) / S * 100) + "%;height:" + ((box[3] - box[1]) / S * 100) + "%;";
+  }
+
+  function decode(b64) {
+    var binary = atob(b64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function textOf(item) { return decode(item.why); }
+
+  function updateCount() {
+    countEl.textContent = "Found " + found + "/4";
+    if (found === 4) {
+      revealBtn.disabled = true;
+      bonusEl.hidden = false;
+      bonusEl.textContent = decode(BONUS);
+      if (!usedReveal) {
+        win.hidden = false;
+        document.getElementById("again").focus();
+      }
+    }
+  }
+
+  function mark(item, how) {
+    if (state[item.id]) return;
+    state[item.id] = how;
+    found += 1;
+    item.spots.forEach(function (spot) {
+      var ring = document.createElement("div");
+      ring.className = "ring";
+      ring.style.cssText = pct(spot.ring);
+      var badge = document.createElement("b");
+      badge.textContent = item.n;
+      ring.appendChild(badge);
+      sheet.appendChild(ring);
+      spot.button.disabled = true;
+    });
+    var full = textOf(item);
+    var split = full.split(" — ");
+    var card = document.createElement("article");
+    card.className = "find" + (how === "revealed" ? " revealed" : "");
+    var title = document.createElement("h2");
+    title.textContent = (how === "revealed" ? "Revealed · " : "Found · ") + split[0];
+    var body = document.createElement("p");
+    body.textContent = split.length > 1 ? split.slice(1).join(" — ") : full;
+    card.appendChild(title);
+    card.appendChild(body);
+    findsEl.appendChild(card);
+    updateCount();
+  }
+
+  FINDS.forEach(function (item) {
+    item.spots.forEach(function (spot) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "hot";
+      button.style.cssText = pct(spot.hit);
+      button.setAttribute("aria-label", spot.label);
+      button.addEventListener("click", function () { mark(item, "found"); });
+      sheet.appendChild(button);
+      spot.button = button;
+    });
+  });
+
+  revealBtn.addEventListener("click", function () {
+    if (found === 4) return;
+    confirmBox.hidden = false;
+    document.getElementById("reveal-no").focus();
+  });
+  document.getElementById("reveal-no").addEventListener("click", function () {
+    confirmBox.hidden = true;
+    revealBtn.focus();
+  });
+  document.getElementById("reveal-yes").addEventListener("click", function () {
+    confirmBox.hidden = true;
+    usedReveal = true;
+    FINDS.forEach(function (item) { mark(item, "revealed"); });
+    revealBtn.focus();
+  });
+  document.getElementById("again").addEventListener("click", function () {
+    state = {};
+    found = 0;
+    usedReveal = false;
+    win.hidden = true;
+    confirmBox.hidden = true;
+    findsEl.innerHTML = "";
+    bonusEl.hidden = true;
+    bonusEl.textContent = "";
+    revealBtn.disabled = false;
+    sheet.querySelectorAll(".ring").forEach(function (ring) { ring.remove(); });
+    FINDS.forEach(function (item) {
+      item.spots.forEach(function (spot) { spot.button.disabled = false; });
+    });
+    countEl.textContent = "Found 0/4";
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("share");
+  var status = document.getElementById("share-status");
+  function copied() { status.textContent = "Link copied."; }
+  function legacy(url) {
+    var area = document.createElement("textarea");
+    area.value = url; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.left = "0"; area.style.top = "0"; area.style.opacity = "0";
+    document.body.appendChild(area); area.focus(); area.select();
+    try { document.execCommand("copy"); copied(); } catch (err) { status.textContent = url; }
+    area.remove();
+  }
+  function copy(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied).catch(function () { legacy(url); });
+    else legacy(url);
+  }
+  btn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var data = { title: document.title, text: "Tag a notary friend who'd ace this.", url: url };
+    if (navigator.share) navigator.share(data).catch(function (err) { if (err && err.name === "AbortError") return; copy(url); });
+    else copy(url);
+  });
+})();
+</script>
+<noscript><p class="sub" style="text-align:center">Turn on JavaScript to play Spot the Error.</p></noscript>
+</body>
+</html>

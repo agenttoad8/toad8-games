@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007ae6">
+<title>Loan Signing Word Scramble · TOAD 8</title>
+<meta name="description" content="Unscramble six loan-signing terms. Hints welcome. A brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="Loan Signing Word Scramble · TOAD 8">
+<meta property="og:description" content="Six terms every closing team knows, with a hint for each.">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/loan-word-scramble/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/loan-word-scramble/facebook.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Loan Signing Word Scramble poster with six scrambled closing terms.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan Signing Word Scramble · TOAD 8">
+<meta name="twitter:description" content="Six terms every closing team knows, with a hint for each.">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/loan-word-scramble/facebook.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="banner.jpg" as="image">
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root { --green: #2ea043; --blue: #007ae6; --pink: #ec4899; --ink: #1c4332; --navy: #1e4678; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 500; color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      linear-gradient(180deg, #f3ffe8 0%, #f7fbff 48%, #e7f6ff 100%);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; text-align: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: #fff; box-shadow: 0 1px 0 rgba(0,122,230,.08);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo-chip { display: inline-flex; background: var(--blue); border-radius: 12px; padding: 3px 7px 4px; line-height: 0; }
+  .logo-chip img { height: 34px; width: auto; display: block; }
+  .home { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+  h1 { margin: 2px 0 0; font-size: clamp(24px, 6vw, 38px); line-height: 1.05; font-weight: 700; color: var(--green); }
+  .sub { margin: 4px 0 0; color: var(--blue); font-size: 15px; }
+  .score { margin: 2px 0 0; font-weight: 700; font-size: 20px; color: var(--blue); }
+  .banner {
+    width: min(560px, calc(100% - 28px)); height: clamp(140px, 36vw, 200px); margin: 10px auto 0;
+    border-radius: 24px; background: #eef8df url("banner.jpg") center 72% / cover no-repeat;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 8px 0 rgba(0,122,230,.14);
+  }
+  main { width: min(560px, 100%); margin: 0 auto; padding: 12px 14px 28px; flex: 1; }
+  .card {
+    position: relative; overflow: hidden; background: #fff; border-radius: 22px; padding: 12px 12px 14px; margin-bottom: 12px;
+    border: 3px solid #fff; outline: 3px solid var(--green); box-shadow: 0 6px 0 rgba(0,122,230,.1);
+  }
+  .card:nth-child(2n) { outline-color: var(--blue); }
+  .card:nth-child(3n) { outline-color: var(--pink); }
+  .card.solved { background: #e8f8ec; outline-color: var(--green); }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .num {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--pink); color: #fff; font-weight: 700;
+  }
+  .count { color: var(--blue); font-weight: 700; font-size: 14px; }
+  .scramble {
+    margin: 8px 0; text-align: center; font-size: clamp(22px, 6vw, 32px); font-weight: 700;
+    letter-spacing: .08em; color: var(--ink);
+  }
+  input {
+    width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+    border: 0; border-radius: 14px; min-height: 48px; padding: 10px 12px; background: #fff;
+    box-shadow: inset 0 0 0 3px #d6ebfa;
+  }
+  input:focus { outline: none; box-shadow: inset 0 0 0 3px var(--blue); }
+  .card.miss input { box-shadow: inset 0 0 0 3px var(--pink); }
+  .card.solved input { box-shadow: inset 0 0 0 3px var(--green); }
+  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .actions button, #again, #share, #play-bottom {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    border-radius: 999px; min-height: 44px;
+  }
+  .actions button { flex: 1; font-size: 16px; padding: 8px 10px; }
+  .hint { background: #fff; color: var(--blue); box-shadow: 0 3px 0 rgba(0,122,230,.28); }
+  .reveal { background: var(--pink); color: #fff; box-shadow: 0 3px 0 #c7337e; }
+  .actions button:disabled { opacity: .55; cursor: default; box-shadow: none; }
+  button:active:not(:disabled) { transform: translateY(2px); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .note { min-height: 1.2em; margin: 6px 0 0; font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--blue); }
+  .card.solved .note { color: var(--green); }
+  .card.miss .note { color: #b4236a; }
+  .share { margin: 16px 0 0; text-align: center; }
+  #share, #play-bottom { background: var(--blue); color: #fff; font-size: 17px; padding: 10px 22px; box-shadow: 0 4px 0 rgba(0,90,170,.35); }
+  #play-bottom { display: block; margin: 16px auto 0; background: var(--pink); box-shadow: 0 4px 0 #c7337e; }
+  #play-bottom[hidden] { display: none; }
+  .tagline { margin: 10px 0 0; font-weight: 700; color: var(--blue); }
+  .share-status { min-height: 1.2em; margin: 4px 0 0; font-weight: 700; color: var(--green); }
+  .fb { margin: 12px 0 0; text-align: center; }
+  .fb a { color: var(--blue); font-weight: 700; }
+  footer {
+    margin-top: auto; background: var(--blue); color: #fff; text-align: center;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.25);
+  }
+  .foot-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .foot-brand img { height: 46px; width: auto; }
+  .foot-brand p { margin: 0; font-weight: 700; font-size: clamp(16px, 4vw, 22px); }
+  .fine { margin: 8px auto 0; max-width: 36em; font-size: 13px; font-weight: 500; line-height: 1.35; color: #e7f4ff; }
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(197,236,255,.84);
+  }
+  .overlay[hidden] { display: none; }
+  .dialog {
+    width: min(420px, 100%); background: #fff; border-radius: 28px; padding: 22px 18px 18px; text-align: center;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 12px 0 rgba(0,122,230,.18);
+  }
+  .dialog h2 { margin: 0 0 8px; color: var(--green); font-size: clamp(26px, 6vw, 34px); }
+  .dialog p { margin: 0 0 14px; color: var(--blue); font-weight: 600; }
+  #again { background: var(--pink); color: #fff; font-size: 18px; padding: 12px 22px; box-shadow: 0 5px 0 #c7337e; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="logo-chip"><img src="../logo.png" width="135" height="84" alt=""></span>
+      <a class="home" href="../">All games</a>
+    </div>
+    <h1>Loan Signing Word Scramble!</h1>
+    <p class="sub">Unscramble 6 terms every closing team knows</p>
+    <p class="score" id="score" aria-live="polite">Solved 0/6</p>
+  </header>
+  <div class="banner" role="img" aria-label="Ted, a green frog with glasses, holds an envelope beside Dora, a green frog with auburn hair and a pen."></div>
+  <main>
+    <div id="words">
+      <article class="card" data-i="0">
+        <div class="meta"><span class="num">1</span><span class="count">6 letters</span></div>
+        <p class="scramble">SCOWRE</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 1, 6 letters" placeholder="Type the word">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+      <article class="card" data-i="1">
+        <div class="meta"><span class="num">2</span><span class="count">10 letters</span></div>
+        <p class="scramble">NOSSSCRIIE</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 2, 10 letters" placeholder="Type the word">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+      <article class="card" data-i="2">
+        <div class="meta"><span class="num">3</span><span class="count">8 letters</span></div>
+        <p class="scramble">BACACKNS</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 3, 8 letters" placeholder="Type the word">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+      <article class="card" data-i="3">
+        <div class="meta"><span class="num">4</span><span class="count">7 letters</span></div>
+        <p class="scramble">UNLAJRO</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 4, 7 letters" placeholder="Type the word">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+      <article class="card" data-i="4">
+        <div class="meta"><span class="num">5</span><span class="count">14 letters</span></div>
+        <p class="scramble">GNNKLOAMCEETWD</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 5, 14 letters" placeholder="Type the word">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+      <article class="card" data-i="5">
+        <div class="meta"><span class="num">6</span><span class="count">3 · 2 · 5 letters</span></div>
+        <p class="scramble">FEDUDTEOSTR</p>
+        <input type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Word 6, 3, 2, and 5 letters" placeholder="Type the words">
+        <div class="actions"><button type="button" class="hint">Hint</button><button type="button" class="reveal">Reveal</button></div>
+        <p class="note" aria-live="polite"></p>
+      </article>
+    </div>
+    <button type="button" id="play-bottom" hidden>Play again</button>
+    <section class="share">
+      <button type="button" id="share">Share this game</button>
+      <p class="tagline">Tag a notary friend who'd ace this.</p>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </section>
+    <p class="fb"><a href="facebook.png" target="_blank" rel="noopener">See the Facebook version</a></p>
+  </main>
+  <footer>
+    <div class="foot-brand">
+      <img src="../logo.png" width="135" height="84" alt="">
+      <p>TOAD 8 Notaries &amp; Services</p>
+    </div>
+    <p class="fine">For education only. Always follow your lender's closing instructions and your state's notary laws.</p>
+  </footer>
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <h2 id="win-title">You unscrambled them all!</h2>
+      <p>Six closing terms, all unscrambled.</p>
+      <button type="button" id="again">Play again</button>
+    </div>
+  </div>
+<script>
+(function () {
+  var WORDS = [
+    { b64: "RVNDUk9X", hint: "Neutral third party holding funds & documents until closing", note: "A neutral party holds funds and documents until all conditions are met." },
+    { b64: "UkVTQ0lTU0lPTg==", hint: "Cancel certain home loans within 3 business days", note: "3 business days (Sundays & federal holidays excluded) on certain refis of a primary home." },
+    { b64: "U0NBTkJBQ0s=", hint: "Scanned copy of signed pages, when the lender or title asks", note: "Which pages & deadline vary by lender or title. Follow the closing instructions." },
+    { b64: "Sk9VUk5BTA==", hint: "Where WA notaries log every notarial act (RCW 42.45.180)", note: "WA requires an entry for every notarial act; keep it 10 years after the last entry." },
+    { b64: "QUNLTk9XTEVER01FTlQ=", hint: "Signer confirms they signed on purpose; a notarial act", note: "The signer declares they signed the record for the purpose stated." },
+    { b64: "REVFRCBPRiBUUlVTVA==", hint: "Secures the loan with the property", note: "Pledges the property as security for the loan (WA's common security instrument)." }
+  ];
+  var scoreEl = document.getElementById("score");
+  var overlay = document.getElementById("overlay");
+  var playBottom = document.getElementById("play-bottom");
+  var solved = 0;
+
+  function norm(value) { return String(value || "").toLowerCase().replace(/\s+/g, ""); }
+
+  function updateScore() {
+    scoreEl.textContent = "Solved " + solved + "/6";
+    var done = solved === 6;
+    playBottom.hidden = !done;
+    if (done && overlay.hidden) {
+      overlay.hidden = false;
+      document.getElementById("again").focus();
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function (card) {
+    var word = WORDS[Number(card.getAttribute("data-i"))];
+    var answer = atob(word.b64);
+    var target = norm(answer);
+    var input = card.querySelector("input");
+    var hintBtn = card.querySelector(".hint");
+    var revealBtn = card.querySelector(".reveal");
+    var note = card.querySelector(".note");
+
+    function markSolved() {
+      if (card.dataset.done === "1") return;
+      card.dataset.done = "1";
+      card.classList.add("solved");
+      card.classList.remove("miss");
+      input.value = answer;
+      input.readOnly = true;
+      hintBtn.disabled = true;
+      revealBtn.disabled = true;
+      note.textContent = "Solved. " + word.note;
+      solved += 1;
+      updateScore();
+    }
+
+    function check(force) {
+      if (card.dataset.done === "1") return;
+      var value = norm(input.value);
+      if (!value) {
+        card.classList.remove("miss");
+        if (note.textContent === "Not quite") note.textContent = "";
+        return;
+      }
+      if (value === target) { markSolved(); return; }
+      if (force || value.length >= target.length) {
+        card.classList.add("miss");
+        note.textContent = "Not quite";
+      } else {
+        card.classList.remove("miss");
+        if (note.textContent === "Not quite") note.textContent = "";
+      }
+    }
+
+    input.addEventListener("input", function () { check(false); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      check(true);
+    });
+    hintBtn.addEventListener("click", function () {
+      if (card.dataset.done === "1") return;
+      note.textContent = word.hint;
+      card.classList.remove("miss");
+    });
+    revealBtn.addEventListener("click", markSolved);
+  });
+
+  function playAgain() {
+    solved = 0;
+    overlay.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll(".card"), function (card) {
+      card.dataset.done = "0";
+      card.classList.remove("solved", "miss");
+      var input = card.querySelector("input");
+      input.value = "";
+      input.readOnly = false;
+      card.querySelector(".hint").disabled = false;
+      card.querySelector(".reveal").disabled = false;
+      card.querySelector(".note").textContent = "";
+    });
+    updateScore();
+    window.scrollTo(0, 0);
+    var first = document.querySelector("input");
+    if (first) first.focus();
+  }
+  document.getElementById("again").addEventListener("click", playAgain);
+  playBottom.addEventListener("click", playAgain);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("share");
+  var status = document.getElementById("share-status");
+  function copied() { status.textContent = "Link copied."; }
+  function legacy(url) {
+    var area = document.createElement("textarea");
+    area.value = url; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.left = "0"; area.style.top = "0"; area.style.opacity = "0";
+    document.body.appendChild(area); area.focus(); area.select();
+    try { document.execCommand("copy"); copied(); } catch (err) { status.textContent = url; }
+    area.remove();
+  }
+  function copy(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied).catch(function () { legacy(url); });
+    else legacy(url);
+  }
+  btn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var data = { title: document.title, text: "Tag a notary friend who'd ace this.", url: url };
+    if (navigator.share) navigator.share(data).catch(function (err) { if (err && err.name === "AbortError") return; copy(url); });
+    else copy(url);
+  });
+})();
+</script>
+<noscript><p class="sub" style="text-align:center">Turn on JavaScript to play the scramble.</p></noscript>
+</body>
+</html>

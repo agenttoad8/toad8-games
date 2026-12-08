@@ -30,8 +30,8 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/emoji-puzzle-winter _site/riddle-thanksgiving
-          cp index.html og.png .nojekyll _site/
+          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/emoji-puzzle-winter _site/riddle-thanksgiving _site/loan-quiz _site/loan-match _site/loan-spot-the-error _site/loan-right-to-cancel _site/loan-word-scramble
+          cp index.html og.png logo.png .nojekyll _site/
           cp frog-pond/index.html _site/frog-pond/index.html
           cp find-the-frogs/index.html find-the-frogs/board.png _site/find-the-frogs/
           cp spot-the-difference/index.html spot-the-difference/picnic.png _site/spot-the-difference/
@@ -44,6 +44,11 @@ jobs:
           cp memory-match/index.html _site/memory-match/index.html
           cp maze/index.html _site/maze/index.html
           cp maze-winter/index.html maze-winter/maze-2026-11-30.json maze-winter/rubik-latin.woff2 maze-winter/OFL.txt _site/maze-winter/
+          cp loan-quiz/index.html loan-quiz/fredoka.woff2 loan-quiz/facebook.png loan-quiz/banner.jpg _site/loan-quiz/
+          cp loan-match/index.html loan-match/fredoka.woff2 loan-match/facebook.png loan-match/banner.jpg _site/loan-match/
+          cp loan-spot-the-error/index.html loan-spot-the-error/fredoka.woff2 loan-spot-the-error/facebook.png loan-spot-the-error/banner.jpg _site/loan-spot-the-error/
+          cp loan-right-to-cancel/index.html loan-right-to-cancel/fredoka.woff2 loan-right-to-cancel/facebook.png loan-right-to-cancel/banner.jpg _site/loan-right-to-cancel/
+          cp loan-word-scramble/index.html loan-word-scramble/fredoka.woff2 loan-word-scramble/facebook.png loan-word-scramble/banner.jpg _site/loan-word-scramble/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
