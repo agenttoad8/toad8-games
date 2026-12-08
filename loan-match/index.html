@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007ae6">
+<title>Match the Loan Doc · TOAD 8</title>
+<meta name="description" content="Match each loan document to the job it does. A brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="Match the Loan Doc · TOAD 8">
+<meta property="og:description" content="Pair each document (A–E) with what it does (1–5).">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/loan-match/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/loan-match/facebook.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Match the Loan Doc poster with documents A through E and jobs 1 through 5.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Match the Loan Doc · TOAD 8">
+<meta name="twitter:description" content="Pair each document (A–E) with what it does (1–5).">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/loan-match/facebook.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="banner.jpg" as="image">
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root { --green: #2ea043; --blue: #007ae6; --pink: #ec4899; --ink: #1c4332; --navy: #1e4678; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 500; color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 8%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      linear-gradient(180deg, #e7f6ff 0%, #f7fbff 50%, #e7f8ee 100%);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; text-align: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: #fff; box-shadow: 0 1px 0 rgba(0,122,230,.08);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo-chip { display: inline-flex; background: var(--blue); border-radius: 12px; padding: 3px 7px 4px; line-height: 0; }
+  .logo-chip img { height: 34px; width: auto; display: block; }
+  .home { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+  h1 { margin: 2px 0 0; font-size: clamp(26px, 6.4vw, 40px); line-height: 1.05; font-weight: 700; color: var(--green); }
+  .sub { margin: 4px 0 0; color: var(--blue); font-size: 15px; }
+  .banner {
+    width: min(640px, calc(100% - 28px)); height: clamp(140px, 36vw, 200px); margin: 10px auto 0;
+    border-radius: 24px; background: #d7f1ff url("banner.jpg") center 78% / cover no-repeat;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 8px 0 rgba(0,122,230,.14);
+  }
+  main { width: min(720px, 100%); margin: 0 auto; padding: 12px 14px 28px; flex: 1; }
+  .help { margin: 0 0 12px; text-align: center; color: var(--navy); font-weight: 600; }
+  .board { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .board { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .col h2 { margin: 0 0 8px; font-size: 16px; color: var(--blue); letter-spacing: .04em; text-transform: uppercase; }
+  .doc, .job {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; color: var(--ink);
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    min-height: 56px; margin: 0 0 8px; padding: 8px 10px; border-radius: 18px; background: #fff;
+    border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0,122,230,.1);
+  }
+  .doc { outline: 3px solid var(--pink); }
+  .job { outline: 3px solid var(--blue); }
+  .badge {
+    width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    color: #fff; font-weight: 700; background: var(--pink);
+  }
+  .job .badge { background: var(--blue); }
+  .doc.selected { outline-color: var(--blue); box-shadow: 0 0 0 3px var(--blue); }
+  .doc.right, .job.right { outline-color: var(--green); background: #e5f7ea; }
+  .doc.wrong, .job.wrong { outline-color: var(--pink); background: #ffe4f1; }
+  .doc.locked, .job.locked { cursor: default; }
+  .pair {
+    margin-left: auto; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px;
+    display: grid; place-items: center; background: #e8f4ff; color: var(--blue); font-weight: 700;
+  }
+  .doc.right .pair, .job.right .pair { background: var(--green); color: #fff; }
+  .doc.wrong .pair, .job.wrong .pair { background: var(--pink); color: #fff; }
+  .why { margin: -2px 0 8px; padding: 0 8px 0 46px; font-size: 14px; font-weight: 600; color: var(--green); }
+  .tools { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; }
+  #check, #share, #again, #see {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    border-radius: 999px; min-height: 48px;
+  }
+  #check { background: var(--green); color: #fff; font-size: 18px; padding: 12px 28px; box-shadow: 0 5px 0 #1d7a34; }
+  #result { min-height: 1.3em; margin: 8px 0 0; text-align: center; font-weight: 700; color: var(--blue); }
+  button:active:not(:disabled) { transform: translateY(2px); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .ghost {
+    position: fixed; z-index: 30; pointer-events: none; width: min(280px, 70vw);
+    transform: translate(-30%, -50%); opacity: .92;
+  }
+  .share { margin: 16px 0 0; text-align: center; }
+  #share { background: var(--blue); color: #fff; font-size: 17px; padding: 10px 22px; box-shadow: 0 4px 0 rgba(0,90,170,.35); }
+  .tagline { margin: 10px 0 0; font-weight: 700; color: var(--blue); }
+  .share-status { min-height: 1.2em; margin: 4px 0 0; font-weight: 700; color: var(--green); }
+  .fb { margin: 12px 0 0; text-align: center; }
+  .fb a { color: var(--blue); font-weight: 700; }
+  footer {
+    margin-top: auto; background: var(--blue); color: #fff; text-align: center;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.25);
+  }
+  .foot-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .foot-brand img { height: 46px; width: auto; }
+  .foot-brand p { margin: 0; font-weight: 700; font-size: clamp(16px, 4vw, 22px); }
+  .fine { margin: 8px auto 0; max-width: 36em; font-size: 13px; font-weight: 500; line-height: 1.35; color: #e7f4ff; }
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(197,236,255,.82);
+  }
+  .overlay[hidden] { display: none; }
+  .dialog {
+    width: min(440px, 100%); background: #fff; border-radius: 28px; padding: 22px 18px 18px; text-align: center;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 12px 0 rgba(0,122,230,.18);
+  }
+  .dialog h2 { margin: 0 0 8px; color: var(--green); font-size: clamp(26px, 6vw, 34px); }
+  .dialog p { margin: 0 0 12px; color: var(--blue); font-weight: 600; }
+  .keys { text-align: left; margin: 0 0 14px; padding-left: 18px; color: var(--navy); font-weight: 600; }
+  .keys li { margin: 4px 0; }
+  #again, #see { display: block; margin-left: auto; margin-right: auto; }
+  #again { background: var(--pink); color: #fff; font-size: 18px; padding: 12px 22px; box-shadow: 0 5px 0 #c7337e; }
+  #see { background: #fff; color: var(--blue); font-size: 16px; padding: 10px 18px; margin-top: 8px; box-shadow: 0 3px 0 rgba(0,122,230,.28); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="logo-chip"><img src="../logo.png" width="135" height="84" alt=""></span>
+      <a class="home" href="../">All games</a>
+    </div>
+    <h1>Match the Loan Doc!</h1>
+    <p class="sub">Match each document (A–E) to what it does (1–5)</p>
+  </header>
+  <div class="banner" role="img" aria-label="Ted and Dora, two green frogs, hold loan papers at a desk."></div>
+  <main>
+    <p class="help" id="help">Tap a document, then tap the job it does. You can also drag a document onto a job.</p>
+    <div class="board">
+      <div class="col">
+        <h2>Documents</h2>
+        <div id="docs"></div>
+      </div>
+      <div class="col">
+        <h2>Jobs</h2>
+        <div id="jobs"></div>
+      </div>
+    </div>
+    <div class="tools">
+      <button type="button" id="check">Check pairs</button>
+      <p id="result" aria-live="polite"></p>
+    </div>
+    <section class="share">
+      <button type="button" id="share">Share this game</button>
+      <p class="tagline">Tag a notary friend who'd ace this.</p>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </section>
+    <p class="fb"><a href="facebook.png" target="_blank" rel="noopener">See the Facebook version</a></p>
+  </main>
+  <footer>
+    <div class="foot-brand">
+      <img src="../logo.png" width="135" height="84" alt="">
+      <p>TOAD 8 Notaries &amp; Services</p>
+    </div>
+    <p class="fine">For education only. Always follow your lender's closing instructions and your state's notary laws.</p>
+  </footer>
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <h2 id="win-title">All five matched!</h2>
+      <p>Every document is with the job it does.</p>
+      <ul class="keys" id="keys"></ul>
+      <button type="button" id="again">Play again</button>
+      <button type="button" id="see">See the pairs</button>
+    </div>
+  </div>
+<script>
+(function () {
+  var DOCS = [
+    ["A", "Closing Disclosure"],
+    ["B", "Deed of Trust"],
+    ["C", "Promissory Note"],
+    ["D", "Notice of Right to Cancel"],
+    ["E", "Form 1003 (URLA)"]
+  ];
+  var JOBS = [
+    ["1", "Pledges the property as security for the loan"],
+    ["2", "Lists the final loan terms and closing costs"],
+    ["3", "The borrower's written promise to repay"],
+    ["4", "Loan application: income, assets, property"],
+    ["5", "Explains the 3-business-day right to cancel on certain refinances"]
+  ];
+  var KEYB64 = "QS0yLEItMSxDLTMsRC01LEUtNA==";
+  var WHYB64 = "WyJBIENsb3NpbmcgRGlzY2xvc3VyZSA9IGZpbmFsIGxvYW4gdGVybXMgYW5kIGNsb3NpbmcgY29zdHMgKDIpIiwiQiBEZWVkIG9mIFRydXN0ID0gcGxlZGdlcyB0aGUgcHJvcGVydHkgYXMgc2VjdXJpdHkgZm9yIHRoZSBsb2FuICgxKSIsIkMgUHJvbWlzc29yeSBOb3RlID0gYm9ycm93ZXIncyB3cml0dGVuIHByb21pc2UgdG8gcmVwYXkgKDMpIiwiRCBOb3RpY2Ugb2YgUmlnaHQgdG8gQ2FuY2VsID0gZXhwbGFpbnMgdGhlIDMtYnVzaW5lc3MtZGF5IHJpZ2h0IHRvIGNhbmNlbCBvbiBjZXJ0YWluIHJlZmluYW5jZXMgKDUpIiwiRSBGb3JtIDEwMDMgKFVSTEEpID0gbG9hbiBhcHBsaWNhdGlvbjogaW5jb21lLCBhc3NldHMsIHByb3BlcnR5IGluZm8gKDQpIl0=";
+  var key = {};
+  atob(KEYB64).split(",").forEach(function (pair) {
+    var bits = pair.split("-");
+    key[bits[0]] = bits[1];
+  });
+  var whys = JSON.parse(atob(WHYB64));
+  var docsRoot = document.getElementById("docs");
+  var jobsRoot = document.getElementById("jobs");
+  var result = document.getElementById("result");
+  var overlay = document.getElementById("overlay");
+  var pairs = {};
+  var locked = {};
+  var selected = "";
+  var checked = false;
+  var docEls = {};
+  var jobEls = {};
+  var whyEls = {};
+
+  function letterOn(n) {
+    var found = "";
+    Object.keys(pairs).forEach(function (letter) { if (pairs[letter] === n) found = letter; });
+    return found;
+  }
+
+  function paint() {
+    DOCS.forEach(function (row) {
+      var letter = row[0];
+      var el = docEls[letter];
+      var job = pairs[letter] || "";
+      el.classList.toggle("selected", selected === letter);
+      el.classList.toggle("right", !!locked[letter]);
+      el.classList.toggle("locked", !!locked[letter]);
+      el.setAttribute("aria-pressed", selected === letter ? "true" : "false");
+      var badge = el.querySelector(".pair");
+      badge.textContent = job ? job : "";
+      badge.hidden = !job;
+      if (checked && job && !locked[letter]) el.classList.add("wrong");
+      else if (!locked[letter]) el.classList.remove("wrong");
+      var why = whyEls[letter];
+      why.hidden = !locked[letter];
+      if (locked[letter]) why.textContent = whys[letter.charCodeAt(0) - 65];
+    });
+    JOBS.forEach(function (row) {
+      var n = row[0];
+      var el = jobEls[n];
+      var letter = letterOn(n);
+      var ok = letter && locked[letter];
+      var bad = checked && letter && !locked[letter];
+      el.classList.toggle("right", !!ok);
+      el.classList.toggle("locked", !!ok);
+      el.classList.toggle("wrong", !!bad);
+      var badge = el.querySelector(".pair");
+      badge.textContent = letter ? letter : "";
+      badge.hidden = !letter;
+    });
+  }
+
+  function clearMarks() {
+    checked = false;
+    result.textContent = "";
+  }
+
+  function pair(letter, n) {
+    if (locked[letter]) return;
+    var current = letterOn(n);
+    if (current && locked[current]) return;
+    Object.keys(pairs).forEach(function (L) { if (pairs[L] === n && !locked[L]) delete pairs[L]; });
+    if (pairs[letter] && !locked[letter]) delete pairs[letter];
+    pairs[letter] = n;
+    selected = "";
+    clearMarks();
+    paint();
+  }
+
+  function select(letter) {
+    if (locked[letter]) return;
+    selected = selected === letter ? "" : letter;
+    paint();
+  }
+
+  DOCS.forEach(function (row) {
+    var letter = row[0];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "doc";
+    btn.setAttribute("aria-pressed", "false");
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = letter;
+    var name = document.createElement("span");
+    name.textContent = row[1];
+    var slot = document.createElement("span");
+    slot.className = "pair";
+    slot.hidden = true;
+    btn.appendChild(badge);
+    btn.appendChild(name);
+    btn.appendChild(slot);
+    var why = document.createElement("p");
+    why.className = "why";
+    why.hidden = true;
+    docsRoot.appendChild(btn);
+    docsRoot.appendChild(why);
+    docEls[letter] = btn;
+    whyEls[letter] = why;
+
+    var drag = null;
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      if (locked[letter]) return;
+      btn.dataset.dragged = "0";
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, ghost: null };
+      btn.setPointerCapture(e.pointerId);
+    });
+    btn.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      var dy = e.clientY - drag.y;
+      if (!drag.moved && dx * dx + dy * dy < 81) return;
+      drag.moved = true;
+      btn.dataset.dragged = "1";
+      if (!drag.ghost) {
+        drag.ghost = btn.cloneNode(true);
+        drag.ghost.classList.add("ghost");
+        document.body.appendChild(drag.ghost);
+      }
+      drag.ghost.style.left = e.clientX + "px";
+      drag.ghost.style.top = e.clientY + "px";
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved && drag.ghost) {
+        drag.ghost.remove();
+        var under = document.elementFromPoint(e.clientX, e.clientY);
+        var job = under && under.closest ? under.closest(".job") : null;
+        if (job) pair(letter, job.getAttribute("data-n"));
+      }
+      drag = null;
+    }
+    btn.addEventListener("pointerup", endDrag);
+    btn.addEventListener("pointercancel", endDrag);
+    btn.addEventListener("click", function () {
+      if (btn.dataset.dragged === "1") { btn.dataset.dragged = "0"; return; }
+      select(letter);
+    });
+  });
+
+  JOBS.forEach(function (row) {
+    var n = row[0];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "job";
+    btn.setAttribute("data-n", n);
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = n;
+    var name = document.createElement("span");
+    name.textContent = row[1];
+    var slot = document.createElement("span");
+    slot.className = "pair";
+    slot.hidden = true;
+    btn.appendChild(badge);
+    btn.appendChild(name);
+    btn.appendChild(slot);
+    btn.addEventListener("click", function () {
+      var owner = letterOn(n);
+      if (selected) { pair(selected, n); return; }
+      if (owner && !locked[owner]) {
+        delete pairs[owner];
+        clearMarks();
+        paint();
+        result.textContent = "Pair cleared. Tap a document, then a job.";
+      } else if (!owner) {
+        result.textContent = "Tap a document first, then tap this job.";
+      }
+    });
+    jobsRoot.appendChild(btn);
+    jobEls[n] = btn;
+  });
+
+  function showWin() {
+    var list = document.getElementById("keys");
+    list.innerHTML = "";
+    whys.forEach(function (line) {
+      var item = document.createElement("li");
+      item.textContent = line;
+      list.appendChild(item);
+    });
+    overlay.hidden = false;
+    document.getElementById("again").focus();
+  }
+
+  document.getElementById("check").addEventListener("click", function () {
+    var right = 0;
+    var placed = 0;
+    DOCS.forEach(function (row) {
+      var letter = row[0];
+      if (!pairs[letter]) return;
+      placed += 1;
+      if (pairs[letter] === key[letter]) { locked[letter] = true; right += 1; }
+    });
+    checked = true;
+    paint();
+    if (placed < 5) result.textContent = right + " of 5 are right. Pair the ones still open, then check again.";
+    else result.textContent = right + " of 5 are right.";
+    if (right === 5) showWin();
+  });
+
+  function reset() {
+    pairs = {};
+    locked = {};
+    selected = "";
+    checked = false;
+    result.textContent = "";
+    overlay.hidden = true;
+    paint();
+    var first = docsRoot.querySelector(".doc");
+    if (first) first.focus();
+  }
+  document.getElementById("again").addEventListener("click", reset);
+  document.getElementById("see").addEventListener("click", function () {
+    overlay.hidden = true;
+    document.getElementById("check").focus();
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("share");
+  var status = document.getElementById("share-status");
+  function copied() { status.textContent = "Link copied."; }
+  function legacy(url) {
+    var area = document.createElement("textarea");
+    area.value = url; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.left = "0"; area.style.top = "0"; area.style.opacity = "0";
+    document.body.appendChild(area); area.focus(); area.select();
+    try { document.execCommand("copy"); copied(); } catch (err) { status.textContent = url; }
+    area.remove();
+  }
+  function copy(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied).catch(function () { legacy(url); });
+    else legacy(url);
+  }
+  btn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var data = { title: document.title, text: "Tag a notary friend who'd ace this.", url: url };
+    if (navigator.share) navigator.share(data).catch(function (err) { if (err && err.name === "AbortError") return; copy(url); });
+    else copy(url);
+  });
+})();
+</script>
+<noscript><p class="sub" style="text-align:center">Turn on JavaScript to play the match game.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007ae6">
+<title>Loan Docs Quiz · TOAD 8</title>
+<meta name="description" content="Four loan-document questions for notaries, escrow officers, and lenders. A brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="Loan Docs Quiz · TOAD 8">
+<meta property="og:description" content="What every notary, escrow officer, and lender should know. Four questions.">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/loan-quiz/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/loan-quiz/facebook.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Loan Docs Quiz poster with four questions and Ted and Dora, two green frogs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan Docs Quiz · TOAD 8">
+<meta name="twitter:description" content="What every notary, escrow officer, and lender should know. Four questions.">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/loan-quiz/facebook.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="banner.jpg" as="image">
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root {
+    --green: #2ea043;
+    --blue: #007ae6;
+    --pink: #ec4899;
+    --ink: #1c4332;
+    --navy: #1e4678;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-weight: 500;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 6%, rgba(255,255,255,.85) 0 2px, transparent 3px),
+      linear-gradient(180deg, #e7f6ff 0%, #f7fbff 48%, #e7f8ee 100%);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    text-align: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(0,122,230,.08);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo-chip { display: inline-flex; background: var(--blue); border-radius: 12px; padding: 3px 7px 4px; line-height: 0; }
+  .logo-chip img { height: 34px; width: auto; display: block; }
+  .home { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+  h1 { margin: 2px 0 0; font-size: clamp(28px, 7vw, 42px); line-height: 1.05; font-weight: 700; color: var(--green); }
+  .sub { margin: 4px 0 0; color: var(--blue); font-size: 15px; }
+  .score { margin: 2px 0 0; font-weight: 700; font-size: 20px; color: var(--blue); }
+  .banner {
+    width: min(560px, calc(100% - 28px));
+    height: clamp(150px, 40vw, 210px);
+    margin: 10px auto 0;
+    border-radius: 24px;
+    background: #f3e2c8 url("banner.jpg") center 72% / cover no-repeat;
+    border: 4px solid #fff;
+    outline: 3px solid var(--pink);
+    box-shadow: 0 8px 0 rgba(0,122,230,.14);
+  }
+  main { width: min(560px, 100%); margin: 0 auto; padding: 12px 14px 28px; flex: 1; }
+  .q {
+    background: #fff;
+    border-radius: 22px;
+    padding: 14px 14px 12px;
+    margin-bottom: 12px;
+    border: 3px solid #fff;
+    outline: 3px solid var(--green);
+    box-shadow: 0 6px 0 rgba(0,122,230,.1);
+  }
+  .q:nth-child(2) { outline-color: var(--blue); }
+  .q:nth-child(3) { outline-color: var(--pink); }
+  .q h2 { margin: 0 0 10px; display: flex; gap: 8px; align-items: flex-start; font-size: clamp(17px, 4.2vw, 20px); line-height: 1.3; font-weight: 600; color: var(--ink); }
+  .num {
+    width: 32px; height: 32px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    background: var(--pink); color: #fff; font-weight: 700;
+  }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opts button {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+    display: flex; align-items: center; gap: 10px; text-align: left;
+    width: 100%; min-height: 48px; padding: 8px 12px;
+    border-radius: 16px; background: #e8f4ff; color: var(--navy);
+    box-shadow: 0 3px 0 rgba(0,122,230,.16);
+  }
+  .ltr {
+    width: 32px; height: 32px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    background: var(--blue); color: #fff; font-weight: 700;
+  }
+  .opts button.right { background: #e5f7ea; box-shadow: inset 0 0 0 3px var(--green); }
+  .opts button.right .ltr { background: var(--green); }
+  .opts button.wrong { background: #ffe4f1; box-shadow: inset 0 0 0 3px var(--pink); }
+  .opts button.wrong .ltr { background: var(--pink); }
+  .opts button:disabled { cursor: default; }
+  .opts button:active:not(:disabled) { transform: translateY(2px); }
+  .opts button:focus-visible, .home:focus-visible, .fb a:focus-visible, #share:focus-visible, #again:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 2px;
+  }
+  .feedback { min-height: 1.2em; margin: 8px 0 0; font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--navy); }
+  .q.got .feedback { color: var(--green); }
+  .q.miss .feedback { color: #b4236a; }
+  .scorecard {
+    background: #fff; border-radius: 22px; padding: 18px 16px; text-align: center;
+    border: 3px solid #fff; outline: 3px solid var(--pink);
+    box-shadow: 0 8px 0 rgba(0,122,230,.12);
+  }
+  .scorecard[hidden] { display: none; }
+  .scorecard h2 { margin: 0 0 6px; color: var(--green); font-size: clamp(26px, 6vw, 34px); }
+  .scorecard p { margin: 0 0 14px; color: var(--blue); font-weight: 600; }
+  #again, #share {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    border-radius: 999px; min-height: 48px;
+  }
+  #again { background: var(--pink); color: #fff; font-size: 18px; padding: 12px 24px; box-shadow: 0 5px 0 #c7337e; }
+  #again:active, #share:active { transform: translateY(2px); }
+  .share { margin: 16px 0 0; text-align: center; }
+  #share { background: var(--blue); color: #fff; font-size: 17px; padding: 10px 22px; box-shadow: 0 4px 0 rgba(0,90,170,.35); }
+  .tagline { margin: 10px 0 0; font-weight: 700; color: var(--blue); }
+  .share-status { min-height: 1.2em; margin: 4px 0 0; font-weight: 700; color: var(--green); }
+  .fb { margin: 12px 0 0; text-align: center; }
+  .fb a { color: var(--blue); font-weight: 700; }
+  footer {
+    margin-top: auto; background: var(--blue); color: #fff; text-align: center;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.25);
+  }
+  .foot-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .foot-brand img { height: 46px; width: auto; }
+  .foot-brand p { margin: 0; font-weight: 700; font-size: clamp(16px, 4vw, 22px); }
+  .fine { margin: 8px auto 0; max-width: 36em; font-size: 13px; font-weight: 500; line-height: 1.35; color: #e7f4ff; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="logo-chip"><img src="../logo.png" width="135" height="84" alt=""></span>
+      <a class="home" href="../">All games</a>
+    </div>
+    <h1>Loan Docs Quiz!</h1>
+    <p class="sub">What every notary, escrow officer &amp; lender should know</p>
+    <p class="score" id="progress" aria-live="polite">Answered 0 of 4</p>
+  </header>
+  <div class="banner" role="img" aria-label="Ted, a green frog with round glasses and a pink bow tie, and Dora, a green frog with auburn wavy hair, sit at a signing desk."></div>
+  <main>
+    <article class="q" data-q="0">
+      <h2><span class="num">1</span> Which document is the borrower's written promise to repay the loan?</h2>
+      <div class="opts">
+        <button type="button" data-i="0"><span class="ltr">A</span><span>Promissory Note</span></button>
+        <button type="button" data-i="1"><span class="ltr">B</span><span>Deed of Trust</span></button>
+        <button type="button" data-i="2"><span class="ltr">C</span><span>Notice of Right to Cancel</span></button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+    <article class="q" data-q="1">
+      <h2><span class="num">2</span> What does the Deed of Trust do?</h2>
+      <div class="opts">
+        <button type="button" data-i="0"><span class="ltr">A</span><span>Lists the closing costs</span></button>
+        <button type="button" data-i="1"><span class="ltr">B</span><span>Records the signer's ID</span></button>
+        <button type="button" data-i="2"><span class="ltr">C</span><span>Secures the loan with the property</span></button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+    <article class="q" data-q="2">
+      <h2><span class="num">3</span> What is the 1003?</h2>
+      <div class="opts">
+        <button type="button" data-i="0"><span class="ltr">A</span><span>A final cost summary</span></button>
+        <button type="button" data-i="1"><span class="ltr">B</span><span>The Uniform Residential Loan Application</span></button>
+        <button type="button" data-i="2"><span class="ltr">C</span><span>A notary journal page</span></button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+    <article class="q" data-q="3">
+      <h2><span class="num">4</span> The Closing Disclosure must reach the borrower at least ___ business days before closing.</h2>
+      <div class="opts">
+        <button type="button" data-i="0"><span class="ltr">A</span><span>1</span></button>
+        <button type="button" data-i="1"><span class="ltr">B</span><span>3</span></button>
+        <button type="button" data-i="2"><span class="ltr">C</span><span>7</span></button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+    <section class="scorecard" id="scorecard" hidden>
+      <h2>Your score</h2>
+      <p id="final-score"></p>
+      <button type="button" id="again">Play again</button>
+    </section>
+    <section class="share">
+      <button type="button" id="share">Share this game</button>
+      <p class="tagline">Tag a notary friend who'd ace this.</p>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </section>
+    <p class="fb"><a href="facebook.png" target="_blank" rel="noopener">See the Facebook version</a></p>
+  </main>
+  <footer>
+    <div class="foot-brand">
+      <img src="../logo.png" width="135" height="84" alt="">
+      <p>TOAD 8 Notaries &amp; Services</p>
+    </div>
+    <p class="fine">For education only. Always follow your lender's closing instructions and your state's notary laws.</p>
+  </footer>
+<script>
+(function () {
+  var PACKS = [
+    "eyJhIjowLCJ3aHkiOiJUaGUgUHJvbWlzc29yeSBOb3RlIGlzIHRoZSBib3Jyb3dlcidzIHdyaXR0ZW4gcHJvbWlzZSB0byByZXBheSAoYW1vdW50LCBpbnRlcmVzdCByYXRlLCBwYXltZW50IHRlcm1zKS4ifQ==",
+    "eyJhIjoyLCJ3aHkiOiJUaGUgRGVlZCBvZiBUcnVzdCAoYWxzbyBjYWxsZWQgYSBNb3J0Z2FnZSBvciBTZWN1cml0eSBJbnN0cnVtZW50LCBkZXBlbmRpbmcgb24gdGhlIHN0YXRlKSBwbGVkZ2VzIHRoZSBwcm9wZXJ0eSBhcyBzZWN1cml0eSBmb3IgdGhlIGxvYW4uIFdhc2hpbmd0b24gY29tbW9ubHkgdXNlcyBkZWVkcyBvZiB0cnVzdC4ifQ==",
+    "eyJhIjoxLCJ3aHkiOiJGb3JtIDEwMDMgPSBGYW5uaWUgTWFlJ3MgbmFtZSBmb3IgdGhlIFVuaWZvcm0gUmVzaWRlbnRpYWwgTG9hbiBBcHBsaWNhdGlvbiAoVVJMQSk7IEZyZWRkaWUgTWFjIGNhbGxzIGl0IEZvcm0gNjUuIn0=",
+    "eyJhIjoxLCJ3aHkiOiJUaGUgbGVuZGVyIG11c3QgbWFrZSBzdXJlIHRoZSBib3Jyb3dlciByZWNlaXZlcyB0aGUgQ2xvc2luZyBEaXNjbG9zdXJlIGF0IGxlYXN0IDMgYnVzaW5lc3MgZGF5cyBiZWZvcmUgY2xvc2luZy4ifQ=="
+  ];
+  var progress = document.getElementById("progress");
+  var scorecard = document.getElementById("scorecard");
+  var finalScore = document.getElementById("final-score");
+  var answered = 0;
+  var correct = 0;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".q"));
+
+  function secret(i) { return JSON.parse(atob(PACKS[i])); }
+
+  function paint() {
+    progress.textContent = answered === 4 ? "Answered 4 of 4" : "Answered " + answered + " of 4";
+  }
+
+  function finish() {
+    finalScore.textContent = "You got " + correct + " out of 4.";
+    scorecard.hidden = false;
+    scorecard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  cards.forEach(function (card) {
+    var index = Number(card.getAttribute("data-q"));
+    var buttons = Array.prototype.slice.call(card.querySelectorAll("button"));
+    var feedback = card.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (card.getAttribute("data-done") === "1") return;
+        card.setAttribute("data-done", "1");
+        var pick = Number(button.getAttribute("data-i"));
+        var answer = secret(index);
+        var right = pick === answer.a;
+        buttons.forEach(function (item, n) {
+          item.disabled = true;
+          if (n === answer.a) item.classList.add("right");
+          if (n === pick && !right) item.classList.add("wrong");
+        });
+        card.classList.add(right ? "got" : "miss");
+        feedback.textContent = (right ? "Correct. " : "Not quite. ") + answer.why;
+        if (right) correct += 1;
+        answered += 1;
+        paint();
+        if (answered === 4) finish();
+      });
+    });
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    answered = 0;
+    correct = 0;
+    scorecard.hidden = true;
+    finalScore.textContent = "";
+    cards.forEach(function (card) {
+      card.removeAttribute("data-done");
+      card.classList.remove("got", "miss");
+      card.querySelector(".feedback").textContent = "";
+      Array.prototype.forEach.call(card.querySelectorAll("button"), function (button) {
+        button.disabled = false;
+        button.classList.remove("right", "wrong");
+      });
+    });
+    paint();
+    window.scrollTo(0, 0);
+    var first = document.querySelector(".opts button");
+    if (first) first.focus();
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("share");
+  var status = document.getElementById("share-status");
+  function copied() { status.textContent = "Link copied."; }
+  function legacy(url) {
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "0";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    try { document.execCommand("copy"); copied(); }
+    catch (err) { status.textContent = url; }
+    area.remove();
+  }
+  function copy(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(copied).catch(function () { legacy(url); });
+    } else legacy(url);
+  }
+  btn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var data = { title: document.title, text: "Tag a notary friend who'd ace this.", url: url };
+    if (navigator.share) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copy(url);
+      });
+    } else copy(url);
+  });
+})();
+</script>
+<noscript><p class="sub" style="text-align:center">Turn on JavaScript to play the quiz.</p></noscript>
+</body>
+</html>

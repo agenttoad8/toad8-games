@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007ae6">
+<title>Right to Cancel Trivia · TOAD 8</title>
+<meta name="description" content="A Thursday refinance signing. When does the 3-business-day right to cancel end? A brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="Right to Cancel Trivia · TOAD 8">
+<meta property="og:description" content="Refinance of a primary residence. Count the three business days.">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/loan-right-to-cancel/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/loan-right-to-cancel/facebook.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Right to Cancel Trivia poster with a Thursday-through-Tuesday calendar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Right to Cancel Trivia · TOAD 8">
+<meta name="twitter:description" content="Refinance of a primary residence. Count the three business days.">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/loan-right-to-cancel/facebook.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="banner.jpg" as="image">
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root { --green: #2ea043; --blue: #007ae6; --pink: #ec4899; --ink: #1c4332; --navy: #1e4678; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 500; color: var(--ink);
+    background: linear-gradient(180deg, #d9f3ff 0%, #f4fbff 55%, #e7f8ee 100%);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; text-align: center;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: #fff; box-shadow: 0 1px 0 rgba(0,122,230,.08);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo-chip { display: inline-flex; background: var(--blue); border-radius: 12px; padding: 3px 7px 4px; line-height: 0; }
+  .logo-chip img { height: 34px; width: auto; display: block; }
+  .home { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+  h1 { margin: 2px 0 0; font-size: clamp(26px, 6.4vw, 40px); line-height: 1.05; font-weight: 700; color: var(--green); }
+  .sub { margin: 4px 0 0; color: var(--blue); font-size: 15px; }
+  .score { margin: 2px 0 0; font-weight: 700; font-size: 20px; color: var(--blue); }
+  .banner {
+    width: min(560px, calc(100% - 28px)); height: clamp(140px, 36vw, 200px); margin: 10px auto 0;
+    border-radius: 24px; background: #c5ecff url("banner.jpg") center 70% / cover no-repeat;
+    border: 4px solid #fff; outline: 3px solid var(--pink); box-shadow: 0 8px 0 rgba(0,122,230,.14);
+  }
+  main { width: min(560px, 100%); margin: 0 auto; padding: 12px 14px 28px; flex: 1; }
+  .card {
+    background: #fff; border-radius: 22px; padding: 14px; margin-bottom: 12px;
+    border: 3px solid #fff; outline: 3px solid var(--blue); box-shadow: 0 6px 0 rgba(0,122,230,.1);
+  }
+  .card p { margin: 0; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 12px; }
+  .day {
+    min-height: 86px; border-radius: 16px; background: #fff; text-align: center;
+    padding: 8px 2px; border: 3px solid #fff; outline: 3px solid var(--blue);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .day b { font-size: clamp(14px, 3.4vw, 18px); }
+  .day span { font-size: clamp(11px, 2.8vw, 14px); font-weight: 700; color: #8b93a7; line-height: 1.15; }
+  .day.signing { outline-color: var(--pink); background: #ffe4f1; }
+  .day.signing span { color: var(--pink); }
+  .day.count { outline-color: var(--green); background: #e5f7ea; }
+  .day.count span, .day.end span { color: var(--green); }
+  .day.end { outline-color: var(--green); background: #e5f7ea; box-shadow: 0 4px 0 rgba(46,160,67,.25); }
+  .day.skip { outline-color: #b7bdc9; background: #eceff3; }
+  .day.skip span, .day.late span { color: #6b7280; }
+  .day.late { outline-color: #d5d8e0; background: #f4f5f7; }
+  .q { outline-color: var(--green); }
+  .q.pink { outline-color: var(--pink); }
+  .q h2 { margin: 0 0 10px; display: flex; gap: 8px; align-items: flex-start; font-size: clamp(16px, 4vw, 19px); line-height: 1.3; }
+  .num {
+    width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: var(--pink); color: #fff; font-weight: 700;
+  }
+  .q.blue .num { background: var(--blue); }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices button, #share, #again {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    border-radius: 999px; min-height: 48px;
+  }
+  .choices button {
+    flex: 1 1 90px; background: #e8f4ff; color: var(--navy); padding: 10px 12px;
+    box-shadow: 0 3px 0 rgba(0,122,230,.16);
+  }
+  .choices button.right { background: #e5f7ea; color: var(--green); box-shadow: inset 0 0 0 3px var(--green); }
+  .choices button.wrong { background: #ffe4f1; color: #b4236a; box-shadow: inset 0 0 0 3px var(--pink); }
+  .choices button:disabled { cursor: default; }
+  .feedback { min-height: 1.2em; margin: 8px 0 0; font-weight: 600; line-height: 1.35; color: var(--navy); }
+  .q.got .feedback { color: var(--green); }
+  .q.miss .feedback { color: #b4236a; }
+  .scorecard, .caveats {
+    background: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px;
+    border: 3px solid #fff; outline: 3px solid var(--pink); text-align: center;
+  }
+  .scorecard[hidden], .caveats[hidden] { display: none; }
+  .scorecard h2, .caveats h2 { margin: 0 0 8px; color: var(--green); font-size: clamp(24px, 6vw, 32px); }
+  .scorecard p { margin: 0 0 12px; color: var(--blue); font-weight: 600; }
+  .caveats { text-align: left; }
+  .caveats li { margin: 8px 0; font-weight: 600; color: var(--navy); line-height: 1.35; }
+  #again { background: var(--pink); color: #fff; font-size: 18px; padding: 12px 22px; box-shadow: 0 5px 0 #c7337e; }
+  button:active:not(:disabled) { transform: translateY(2px); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .share { margin: 16px 0 0; text-align: center; }
+  #share { background: var(--blue); color: #fff; font-size: 17px; padding: 10px 22px; box-shadow: 0 4px 0 rgba(0,90,170,.35); }
+  .tagline { margin: 10px 0 0; font-weight: 700; color: var(--blue); }
+  .share-status { min-height: 1.2em; margin: 4px 0 0; font-weight: 700; color: var(--green); }
+  .fb { margin: 12px 0 0; text-align: center; }
+  .fb a { color: var(--blue); font-weight: 700; }
+  footer {
+    margin-top: auto; background: var(--blue); color: #fff; text-align: center;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.25);
+  }
+  .foot-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .foot-brand img { height: 46px; width: auto; }
+  .foot-brand p { margin: 0; font-weight: 700; font-size: clamp(16px, 4vw, 22px); }
+  .fine { margin: 8px auto 0; max-width: 36em; font-size: 13px; font-weight: 500; line-height: 1.35; color: #e7f4ff; }
+  @media (max-width: 380px) {
+    .day { min-height: 74px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <span class="logo-chip"><img src="../logo.png" width="135" height="84" alt=""></span>
+      <a class="home" href="../">All games</a>
+    </div>
+    <h1>Right to Cancel Trivia!</h1>
+    <p class="sub">Refinance of a primary residence · what escrow &amp; lenders count on</p>
+    <p class="score" id="progress" aria-live="polite">Answered 0 of 3</p>
+  </header>
+  <div class="banner" role="img" aria-label="Ted, a green frog with glasses, holds a pocket watch beside Dora, a green frog with auburn hair who is pointing up. Confetti is in the sky."></div>
+  <main>
+    <section class="card">
+      <p>The Lilypads refinance their primary home with a new lender. At the Thursday signing they receive the Notice of Right to Cancel and all required disclosures. No federal holidays that week.</p>
+    </section>
+    <div class="days" id="days">
+      <div class="day signing" data-day="Thu"><b>Thu</b><span>Signing day</span></div>
+      <div class="day" data-day="Fri"><b>Fri</b><span>?</span></div>
+      <div class="day" data-day="Sat"><b>Sat</b><span>?</span></div>
+      <div class="day" data-day="Sun"><b>Sun</b><span>?</span></div>
+      <div class="day" data-day="Mon"><b>Mon</b><span>?</span></div>
+      <div class="day" data-day="Tue"><b>Tue</b><span>?</span></div>
+    </div>
+    <article class="q card" data-q="0">
+      <h2><span class="num">1</span> The right-to-cancel period ends at midnight on which day?</h2>
+      <div class="choices">
+        <button type="button" data-i="Sunday">A Sunday</button>
+        <button type="button" data-i="Monday">B Monday</button>
+        <button type="button" data-i="Tuesday">C Tuesday</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+    <div class="split">
+      <article class="q card pink" data-q="1">
+        <h2><span class="num">2</span> True or false: Saturdays count as business days for the right to cancel.</h2>
+        <div class="choices">
+          <button type="button" data-i="True">True</button>
+          <button type="button" data-i="False">False</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </article>
+      <article class="q card blue" data-q="2">
+        <h2><span class="num">3</span> True or false: the same 3-day right to cancel applies to a loan to buy the home.</h2>
+        <div class="choices">
+          <button type="button" data-i="True">True</button>
+          <button type="button" data-i="False">False</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </article>
+    </div>
+    <section class="scorecard" id="scorecard" hidden>
+      <h2>Your score</h2>
+      <p id="final-score"></p>
+      <button type="button" id="again">Play again</button>
+    </section>
+    <section class="caveats" id="caveats" hidden>
+      <h2>Caveats</h2>
+      <ul id="caveat-list"></ul>
+    </section>
+    <section class="share">
+      <button type="button" id="share">Share this game</button>
+      <p class="tagline">Tag a notary friend who'd ace this.</p>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </section>
+    <p class="fb"><a href="facebook.png" target="_blank" rel="noopener">See the Facebook version</a></p>
+  </main>
+  <footer>
+    <div class="foot-brand">
+      <img src="../logo.png" width="135" height="84" alt="">
+      <p>TOAD 8 Notaries &amp; Services</p>
+    </div>
+    <p class="fine">For education only. Always follow your lender's closing instructions and your state's notary laws.</p>
+  </footer>
+<script>
+(function () {
+  var ANSWERS = ["TW9uZGF5", "VHJ1ZQ==", "RmFsc2U="];
+  var WHY = [
+    "VGhlIHJpZ2h0LXRvLWNhbmNlbCBwZXJpb2QgZW5kcyBhdCBtaWRuaWdodCBvbiBNb25kYXkuIEZyaWRheSBpcyBkYXkgMSwgU2F0dXJkYXkgaXMgZGF5IDIsIFN1bmRheSBkb2Vzbid0IGNvdW50LCBhbmQgTW9uZGF5IGlzIGRheSAzLg==",
+    "Rm9yIHJlc2Npc3Npb24sICJidXNpbmVzcyBkYXkiIG1lYW5zIGV2ZXJ5IGNhbGVuZGFyIGRheSBleGNlcHQgU3VuZGF5cyBhbmQgZmVkZXJhbCBsZWdhbCBwdWJsaWMgaG9saWRheXMgKHNvIFNhdHVyZGF5cyBjb3VudCku",
+    "VGhlIHJpZ2h0IHRvIGNhbmNlbCBkb2VzIG5vdCBhcHBseSB0byBhIGxvYW4gdG8gYnV5IChwdXJjaGFzZS1tb25leSkgdGhlIGhvbWUuIChBbHNvOiBhIHJlZmluYW5jZSB3aXRoIHRoZSBzYW1lIGxlbmRlciBpcyBwYXJ0bHkgZXhlbXB0OiB0aGUgcmlnaHQgYXBwbGllcyBvbmx5IHRvIG5ldyBtb25leS4gTm90IGEgdW5pdmVyc2FsICJldmVyeSByZWZpIiBydWxlLik="
+  ];
+  var CAVEATS = [
+    "Rm9yIHJlc2Npc3Npb24sICJidXNpbmVzcyBkYXkiIG1lYW5zIGV2ZXJ5IGNhbGVuZGFyIGRheSBleGNlcHQgU3VuZGF5cyBhbmQgZmVkZXJhbCBsZWdhbCBwdWJsaWMgaG9saWRheXMgKHNvIFNhdHVyZGF5cyBjb3VudCku",
+    "VGhlIDMgYnVzaW5lc3MgZGF5cyBydW4gZnJvbSB0aGUgTEFTVCBvZjogY29uc3VtbWF0aW9uLCBkZWxpdmVyeSBvZiB0aGUgTm90aWNlIG9mIFJpZ2h0IHRvIENhbmNlbCwgZGVsaXZlcnkgb2YgYWxsIG1hdGVyaWFsIGRpc2Nsb3N1cmVzLCB0aHJvdWdoIG1pZG5pZ2h0IG9mIHRoZSB0aGlyZCBidXNpbmVzcyBkYXku",
+    "QSBGcmlkYXkgc2lnbmluZyAod2l0aCBub3RpY2UgYW5kIGRpc2Nsb3N1cmVzIGRlbGl2ZXJlZCBhdCBzaWduaW5nKSBlbmRzIFR1ZXNkYXkgYXQgbWlkbmlnaHQ7IHRoaXMgbWF0Y2hlcyB0aGUgQ0ZQQidzIG93biBvZmZpY2lhbCBleGFtcGxlLg==",
+    "VGhlIHJpZ2h0IHRvIGNhbmNlbCBkb2VzIG5vdCBhcHBseSB0byBhIGxvYW4gdG8gYnV5IChwdXJjaGFzZS1tb25leSkgdGhlIGhvbWUuIChBbHNvOiBhIHJlZmluYW5jZSB3aXRoIHRoZSBzYW1lIGxlbmRlciBpcyBwYXJ0bHkgZXhlbXB0OiB0aGUgcmlnaHQgYXBwbGllcyBvbmx5IHRvIG5ldyBtb25leS4gTm90IGEgdW5pdmVyc2FsICJldmVyeSByZWZpIiBydWxlLik=",
+    "TGVuZGVyL2VzY3JvdyBhbmdsZTogZnVuZHMgYXJlIG5vdCBkaXNidXJzZWQgKG90aGVyIHRoYW4gaW4gYSB2YWxpZCBlc2Nyb3cpIHVudGlsIHRoZSByZXNjaXNzaW9uIHBlcmlvZCBoYXMgZXhwaXJlZC4="
+  ];
+  var progress = document.getElementById("progress");
+  var answered = 0;
+  var correct = 0;
+  var calendarShown = false;
+
+  function showCalendar() {
+    if (calendarShown) return;
+    calendarShown = true;
+    var labels = {
+      Fri: ["Day 1", "count"],
+      Sat: ["Day 2", "count"],
+      Sun: ["Doesn't count", "skip"],
+      Mon: ["Day 3 · ends at midnight", "end"],
+      Tue: ["Too late", "late"]
+    };
+    Object.keys(labels).forEach(function (day) {
+      var el = document.querySelector('[data-day="' + day + '"]');
+      el.querySelector("span").textContent = labels[day][0];
+      el.classList.add(labels[day][1]);
+    });
+  }
+
+  function finish() {
+    document.getElementById("final-score").textContent = "You got " + correct + " out of 3.";
+    document.getElementById("scorecard").hidden = false;
+    var list = document.getElementById("caveat-list");
+    list.innerHTML = "";
+    CAVEATS.forEach(function (line) {
+      var item = document.createElement("li");
+      item.textContent = atob(line);
+      list.appendChild(item);
+    });
+    document.getElementById("caveats").hidden = false;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".q"), function (card) {
+    var index = Number(card.getAttribute("data-q"));
+    var buttons = card.querySelectorAll("button");
+    var feedback = card.querySelector(".feedback");
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener("click", function () {
+        if (card.getAttribute("data-done") === "1") return;
+        card.setAttribute("data-done", "1");
+        var answer = atob(ANSWERS[index]);
+        var pick = button.getAttribute("data-i");
+        var right = pick === answer;
+        Array.prototype.forEach.call(buttons, function (item) {
+          item.disabled = true;
+          if (item.getAttribute("data-i") === answer) item.classList.add("right");
+          if (item === button && !right) item.classList.add("wrong");
+        });
+        card.classList.add(right ? "got" : "miss");
+        feedback.textContent = (right ? "Correct. " : "Not quite. ") + atob(WHY[index]);
+        if (index === 0) showCalendar();
+        if (right) correct += 1;
+        answered += 1;
+        progress.textContent = "Answered " + answered + " of 3";
+        if (answered === 3) finish();
+      });
+    });
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    answered = 0;
+    correct = 0;
+    calendarShown = false;
+    progress.textContent = "Answered 0 of 3";
+    document.getElementById("scorecard").hidden = true;
+    document.getElementById("caveats").hidden = true;
+    document.getElementById("caveat-list").innerHTML = "";
+    ["Fri", "Sat", "Sun", "Mon", "Tue"].forEach(function (day) {
+      var el = document.querySelector('[data-day="' + day + '"]');
+      el.className = "day";
+      el.querySelector("span").textContent = "?";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".q"), function (card) {
+      card.removeAttribute("data-done");
+      card.classList.remove("got", "miss");
+      card.querySelector(".feedback").textContent = "";
+      Array.prototype.forEach.call(card.querySelectorAll("button"), function (button) {
+        button.disabled = false;
+        button.classList.remove("right", "wrong");
+      });
+    });
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("share");
+  var status = document.getElementById("share-status");
+  function copied() { status.textContent = "Link copied."; }
+  function legacy(url) {
+    var area = document.createElement("textarea");
+    area.value = url; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.left = "0"; area.style.top = "0"; area.style.opacity = "0";
+    document.body.appendChild(area); area.focus(); area.select();
+    try { document.execCommand("copy"); copied(); } catch (err) { status.textContent = url; }
+    area.remove();
+  }
+  function copy(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied).catch(function () { legacy(url); });
+    else legacy(url);
+  }
+  btn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var data = { title: document.title, text: "Tag a notary friend who'd ace this.", url: url };
+    if (navigator.share) navigator.share(data).catch(function (err) { if (err && err.name === "AbortError") return; copy(url); });
+    else copy(url);
+  });
+})();
+</script>
+<noscript><p class="sub" style="text-align:center">Turn on JavaScript to play the trivia.</p></noscript>
+</body>
+</html>
