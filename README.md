@@ -14,6 +14,7 @@ Short browser games from TOAD 8 Notaries & Services.
 - [Help Ted Hop to the Pond!](maze/) — drag Ted through the Maze Monday path to the lily pond.
 - [Dora's Cocoa Hop!](maze-winter/) — help Dora hop through a winter maze to Ted's hot cocoa.
 - [Winter Emoji Puzzle](emoji-puzzle-winter/) — guess winter, holiday, and notary words from emoji clues.
+- [Frosty Frog Trivia!](trivia-winter/) — which frog spends the winter frozen solid, then hops away in spring?
 - [Loan Docs Quiz](loan-quiz/) — four questions on the note, the deed of trust, the 1003, and the Closing Disclosure.
 - [Match the Loan Doc](loan-match/) — pair documents A–E with the job each one does.
 - [Spot the Error](loan-spot-the-error/) — find four mistakes a notary should catch before the package ships.
@@ -35,6 +36,7 @@ Published with GitHub Pages from `main`:
 - https://agenttoad8.github.io/toad8-games/maze/
 - https://agenttoad8.github.io/toad8-games/maze-winter/
 - https://agenttoad8.github.io/toad8-games/emoji-puzzle-winter/
+- https://agenttoad8.github.io/toad8-games/trivia-winter/
 - https://agenttoad8.github.io/toad8-games/loan-quiz/
 - https://agenttoad8.github.io/toad8-games/loan-match/
 - https://agenttoad8.github.io/toad8-games/loan-spot-the-error/

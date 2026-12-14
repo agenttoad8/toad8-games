@@ -27,7 +27,7 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/emoji-puzzle-winter _site/riddle-thanksgiving _site/loan-quiz _site/loan-match _site/loan-spot-the-error _site/loan-right-to-cancel _site/loan-word-scramble
+          mkdir -p _site/frog-pond _site/find-the-frogs _site/spot-the-difference _site/spot-the-difference-fall _site/word-scramble _site/word-scramble-thanksgiving _site/memory-match _site/maze _site/maze-winter _site/emoji-puzzle _site/emoji-puzzle-winter _site/trivia-winter _site/riddle-thanksgiving _site/loan-quiz _site/loan-match _site/loan-spot-the-error _site/loan-right-to-cancel _site/loan-word-scramble
           cp index.html og.png logo.png .nojekyll _site/
           cp frog-pond/index.html _site/frog-pond/index.html
           cp find-the-frogs/index.html find-the-frogs/board.png _site/find-the-frogs/
@@ -35,6 +35,7 @@ jobs:
           cp spot-the-difference-fall/index.html spot-the-difference-fall/fall.png _site/spot-the-difference-fall/
           cp emoji-puzzle/index.html emoji-puzzle/meadow.jpg _site/emoji-puzzle/
           cp emoji-puzzle-winter/index.html emoji-puzzle-winter/snow.jpg emoji-puzzle-winter/facebook.png emoji-puzzle-winter/fredoka.woff2 _site/emoji-puzzle-winter/
+          cp trivia-winter/index.html trivia-winter/trivia-bg-2026-12-14.jpg trivia-winter/fredoka.woff2 _site/trivia-winter/
           cp word-scramble/index.html _site/word-scramble/index.html
           cp word-scramble-thanksgiving/index.html word-scramble-thanksgiving/harvest.jpg word-scramble-thanksgiving/fredoka.woff2 _site/word-scramble-thanksgiving/
           cp riddle-thanksgiving/index.html riddle-thanksgiving/room.jpg riddle-thanksgiving/fredoka.woff2 _site/riddle-thanksgiving/
