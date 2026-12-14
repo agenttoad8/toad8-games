@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f93ef">
+<title>Frosty Frog Trivia! · TOAD 8</title>
+<meta name="description" content="Which frog spends the winter frozen solid, then thaws out and hops away in spring? A Monday brain game from TOAD 8 Notaries &amp; Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOAD 8 Brain Games">
+<meta property="og:title" content="Frosty Frog Trivia! · TOAD 8">
+<meta property="og:description" content="Which frog spends the winter frozen solid, then hops away in spring?">
+<meta property="og:url" content="https://agenttoad8.github.io/toad8-games/trivia-winter/">
+<meta property="og:image" content="https://agenttoad8.github.io/toad8-games/trivia-winter/trivia-bg-2026-12-14.jpg">
+<meta property="og:image:width" content="864">
+<meta property="og:image:height" content="1152">
+<meta property="og:image:alt" content="Ted and Dora, two green frogs, stand in the snow beside a frozen pond. Ted holds a thermometer. Dora holds hot cocoa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frosty Frog Trivia! · TOAD 8">
+<meta name="twitter:description" content="Which frog spends the winter frozen solid, then hops away in spring?">
+<meta name="twitter:image" content="https://agenttoad8.github.io/toad8-games/trivia-winter/trivia-bg-2026-12-14.jpg">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="trivia-bg-2026-12-14.jpg" as="image">
+<style>
+  @font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("fredoka.woff2") format("woff2");
+  }
+  :root {
+    --blue: #1f93ef;
+    --blue-deep: #146fba;
+    --blue-ink: #0b6fbe;
+    --green: #2ea043;
+    --green-deep: #187a32;
+    --pink: #ec4899;
+    --pink-deep: #c7337e;
+    --ink: #145c38;
+    --sky: #c5ecff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; max-width: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-weight: 500;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 16%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 8%, rgba(255,255,255,.9) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 30% 42%, rgba(255,255,255,.75) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 88% 58%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+      linear-gradient(180deg, #b7e6ff 0%, #e7f6ff 48%, #f4fbff 100%);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .snow i {
+    position: absolute;
+    top: -16px;
+    border-radius: 50%;
+    background: #fff;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(14px, 105vh, 0); }
+  }
+  header, main, footer { position: relative; z-index: 1; }
+  header {
+    text-align: center;
+    color: #fff;
+    background: var(--blue);
+    padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
+    box-shadow: inset 0 -4px 0 var(--pink);
+  }
+  .home {
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: underline;
+    text-decoration-color: #ffb3d4;
+    text-underline-offset: 3px;
+  }
+  .brand {
+    margin: 6px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 8px;
+    font-weight: 700;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.2;
+  }
+  .pill {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 10px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 3px 0 var(--pink-deep);
+  }
+  main {
+    width: min(520px, 100%);
+    margin: 0 auto;
+    padding: 8px 14px 28px;
+    flex: 1;
+  }
+  h1 {
+    margin: 12px 0 10px;
+    text-align: center;
+    font-size: clamp(32px, 8.2vw, 46px);
+    line-height: 1.02;
+    font-weight: 700;
+    color: var(--green);
+    text-wrap: balance;
+    text-shadow: 0 2px 0 #fff;
+  }
+  .hero {
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    outline: 3px solid var(--pink);
+    box-shadow: 0 8px 0 rgba(20, 111, 186, .16);
+    background: var(--sky);
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 68vw, 380px);
+    object-fit: cover;
+    object-position: center 72%;
+  }
+  .question {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 12px;
+    padding: 22px 14px 16px;
+    text-align: center;
+    background: #fff;
+    border-radius: 22px;
+    border: 3px solid #fff;
+    outline: 3px solid var(--green);
+    box-shadow: 0 8px 0 rgba(31, 147, 239, .12);
+  }
+  .qmark {
+    position: absolute;
+    top: -16px;
+    left: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: 0 3px 0 var(--pink-deep);
+  }
+  .question h2 {
+    margin: 0;
+    font-size: clamp(18px, 4.7vw, 22px);
+    line-height: 1.32;
+    font-weight: 700;
+    color: var(--blue-ink);
+    text-wrap: balance;
+  }
+  .board { position: relative; }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .choice {
+    appearance: none;
+    border: 3px solid var(--blue);
+    background: #fff;
+    color: var(--blue-ink);
+    border-radius: 999px;
+    min-height: 52px;
+    padding: 8px 12px 8px 8px;
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(14px, 3.7vw, 16px);
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--blue-deep);
+  }
+  .choice .name { min-width: 0; text-wrap: balance; }
+  .ltr {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .choice:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue-deep); }
+  .choice:focus-visible,
+  .home:focus-visible,
+  #again:focus-visible,
+  .fact:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+  }
+  .choice.shake { animation: shake .42s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(4px); }
+  }
+  .choice.wrong,
+  .choice.wrong:disabled {
+    background: #e4e6ea;
+    color: #5c6570;
+    border-color: #c5c8d0;
+    box-shadow: 0 4px 0 #b7bcc4;
+    cursor: default;
+  }
+  .choice.wrong .ltr { background: #a8aeb6; color: #fff; }
+  .choice.right,
+  .choice.right:disabled {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green-deep);
+    box-shadow: 0 4px 0 var(--green-deep);
+    cursor: default;
+  }
+  .choice:disabled:not(.wrong):not(.right) { cursor: default; }
+  .status {
+    min-height: 1.3em;
+    margin: 12px 4px 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--blue-deep);
+  }
+  .status:empty { min-height: 0; margin-top: 0; }
+  .fact {
+    margin-top: 14px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 16px 16px 16px;
+    border: 3px solid #fff;
+    outline: 3px solid var(--green);
+    box-shadow: 0 8px 0 rgba(46, 160, 67, .2);
+  }
+  .fact h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    color: var(--green);
+    font-size: clamp(22px, 5.5vw, 28px);
+    font-weight: 700;
+  }
+  .fact p {
+    margin: 0 0 14px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  #again {
+    appearance: none;
+    display: block;
+    width: min(240px, 100%);
+    margin: 0 auto;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 999px;
+    min-height: 48px;
+    padding: 12px 22px;
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 5px 0 var(--pink-deep);
+  }
+  #again:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--pink-deep); }
+  [hidden] { display: none !important; }
+  .burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .flake {
+    position: absolute;
+    display: block;
+    line-height: 1;
+    animation: burst .85s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { transform: translate(-50%, -50%) scale(.45) rotate(0); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(160deg); opacity: 0; }
+  }
+  footer {
+    margin-top: auto;
+    background: var(--blue);
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: .02em;
+    font-size: clamp(15px, 4vw, 20px);
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 4px 0 var(--pink);
+  }
+  @media (max-width: 340px) {
+    .choices { grid-template-columns: 1fr; }
+    .question { margin-left: 0; margin-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+    .choice.shake, .flake { animation: none; }
+    .flake { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <header>
+    <a class="home" href="../">All games</a>
+    <p class="brand">TOAD 8 Notaries &amp; Services <span class="pill">Monday Brain Game</span></p>
+  </header>
+  <main>
+    <h1>Frosty Frog Trivia!</h1>
+    <figure class="hero">
+      <img src="trivia-bg-2026-12-14.jpg" width="864" height="1152" alt="Ted, a green frog with round glasses and pink earmuffs, holds a thermometer in the snow. Dora, a green frog with auburn wavy hair, a pink coat, and blue snowflake boots, holds a mug of hot cocoa. Snowy pines and a frozen pond are behind them.">
+    </figure>
+    <section class="question">
+      <span class="qmark" aria-hidden="true">?</span>
+      <h2 id="question">Which frog spends the winter frozen solid — no breathing, no heartbeat — then thaws out and hops away in spring?</h2>
+    </section>
+    <div class="board">
+      <div class="choices" role="group" aria-labelledby="question">
+        <button type="button" class="choice" data-letter="a"><span class="ltr">A</span><span class="name">American Bullfrog</span></button>
+        <button type="button" class="choice" data-letter="b"><span class="ltr">B</span><span class="name">Wood Frog</span></button>
+        <button type="button" class="choice" data-letter="c"><span class="ltr">C</span><span class="name">Poison Dart Frog</span></button>
+        <button type="button" class="choice" data-letter="d"><span class="ltr">D</span><span class="name">Goliath Frog</span></button>
+      </div>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <section class="fact" id="fact" tabindex="-1" hidden>
+      <h2>Fun fact</h2>
+      <p>Wood frogs freeze solid all winter! Their liver floods their body with sugar that works like antifreeze. No breathing, no heartbeat until spring thaw. (Source: National Park Service, Denali)</p>
+      <button type="button" id="again">Play again</button>
+    </section>
+  </main>
+  <footer>TOAD 8 Notaries &amp; Services</footer>
+<script>
+(function () {
+  var CORRECT = "b";
+  var choices = Array.prototype.slice.call(document.querySelectorAll(".choice"));
+  var status = document.getElementById("status");
+  var fact = document.getElementById("fact");
+  var burst = document.getElementById("burst");
+  var solved = false;
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var colors = ["#ffffff", "#1f93ef", "#ec4899", "#2ea043", "#9ad8ff", "#ffc2de"];
+  var glyphs = ["❄", "✻", "❅", "✦"];
+
+  function clearBurst() {
+    burst.replaceChildren();
+  }
+
+  function celebrate(button) {
+    if (motion) return;
+    clearBurst();
+    var rect = button.getBoundingClientRect();
+    var host = burst.getBoundingClientRect();
+    var x = rect.left + rect.width / 2 - host.left;
+    var y = rect.top + rect.height / 2 - host.top;
+    for (var i = 0; i < 24; i++) {
+      var bit = document.createElement("span");
+      bit.className = "flake";
+      bit.setAttribute("aria-hidden", "true");
+      if (i % 3 === 0) {
+        bit.textContent = glyphs[i % glyphs.length];
+        bit.style.color = colors[i % colors.length];
+        bit.style.fontSize = (14 + (i % 4) * 4) + "px";
+      } else {
+        var size = 7 + (i % 3) * 3;
+        bit.style.background = colors[i % colors.length];
+        bit.style.width = size + "px";
+        bit.style.height = (i % 2 ? size : size * 1.5) + "px";
+        bit.style.borderRadius = i % 2 ? "50%" : "2px";
+      }
+      bit.style.left = x + "px";
+      bit.style.top = y + "px";
+      var angle = (Math.PI * 2 * i) / 24 + 0.2;
+      var dist = 42 + (i % 5) * 16;
+      bit.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+      bit.style.setProperty("--dy", Math.round(Math.sin(angle) * dist - 16) + "px");
+      bit.addEventListener("animationend", function () { this.remove(); });
+      burst.appendChild(bit);
+    }
+  }
+
+  function shake(button) {
+    button.classList.remove("shake");
+    if (motion) return;
+    void button.offsetWidth;
+    button.classList.add("shake");
+  }
+
+  function focusNext(from) {
+    var start = choices.indexOf(from);
+    for (var n = 1; n <= choices.length; n++) {
+      var candidate = choices[(start + n) % choices.length];
+      if (!candidate.disabled) {
+        candidate.focus();
+        return;
+      }
+    }
+  }
+
+  choices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (solved || button.disabled) return;
+      if (button.getAttribute("data-letter") === CORRECT) {
+        solved = true;
+        button.classList.remove("shake", "wrong");
+        button.classList.add("right");
+        choices.forEach(function (other) { other.disabled = true; });
+        status.textContent = "";
+        fact.hidden = false;
+        celebrate(button);
+        fact.focus({ preventScroll: true });
+        fact.scrollIntoView({ block: "nearest", inline: "nearest" });
+        return;
+      }
+      button.classList.add("wrong");
+      button.disabled = true;
+      shake(button);
+      status.textContent = "";
+      window.setTimeout(function () {
+        if (!solved) status.textContent = "Brrr, try again!";
+      }, 40);
+      focusNext(button);
+    });
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    solved = false;
+    clearBurst();
+    fact.hidden = true;
+    status.textContent = "";
+    choices.forEach(function (button) {
+      button.disabled = false;
+      button.classList.remove("wrong", "right", "shake");
+    });
+    choices[0].focus();
+  });
+
+  if (!motion) {
+    var sky = document.getElementById("snow");
+    for (var s = 0; s < 14; s++) {
+      var flake = document.createElement("i");
+      var size = 4 + (s % 5);
+      flake.style.left = (s * 7.1) % 100 + "%";
+      flake.style.width = size + "px";
+      flake.style.height = size + "px";
+      flake.style.opacity = String(0.55 + (s % 4) * 0.1);
+      flake.style.animationDuration = (10 + (s % 6) * 1.5) + "s";
+      flake.style.animationDelay = (-s * 0.9) + "s";
+      sky.appendChild(flake);
+    }
+  }
+})();
+</script>
+<noscript><p style="text-align:center;font-weight:700;color:#146fba">Turn on JavaScript to play the trivia.</p></noscript>
+</body>
+</html>
