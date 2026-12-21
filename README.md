@@ -4,6 +4,7 @@ Short browser games from TOAD 8 Notaries & Services.
 
 - [Help the frog home!](frog-pond/) — tap lily pads to hop a frog to the TOAD 8 dock.
 - [Find the Frogs!](find-the-frogs/) — tap the frogs hiding on a notary’s desk.
+- [Winter Cabin Find the Frogs](find-the-frogs-winter/) — tap the eight green frogs hiding in a cozy winter cabin.
 - [Spot the Difference](spot-the-difference/) — tap the six changes between two pond picnics.
 - [Fall Signing Day](spot-the-difference-fall/) — tap the six changes on Ted and Dora’s autumn signing desk.
 - [Frog Emoji Puzzle](emoji-puzzle/) — guess notary and fall words from emoji clues.
@@ -26,6 +27,7 @@ Published with GitHub Pages from `main`:
 - https://agenttoad8.github.io/toad8-games/
 - https://agenttoad8.github.io/toad8-games/frog-pond/
 - https://agenttoad8.github.io/toad8-games/find-the-frogs/
+- https://agenttoad8.github.io/toad8-games/find-the-frogs-winter/
 - https://agenttoad8.github.io/toad8-games/spot-the-difference/
 - https://agenttoad8.github.io/toad8-games/spot-the-difference-fall/
 - https://agenttoad8.github.io/toad8-games/emoji-puzzle/
