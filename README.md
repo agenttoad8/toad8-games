@@ -7,6 +7,7 @@ Short browser games from TOAD 8 Notaries & Services.
 - [Winter Cabin Find the Frogs](find-the-frogs-winter/) — tap the eight green frogs hiding in a cozy winter cabin.
 - [Spot the Difference](spot-the-difference/) — tap the six changes between two pond picnics.
 - [Fall Signing Day](spot-the-difference-fall/) — tap the six changes on Ted and Dora’s autumn signing desk.
+- [New Year's Eve Countdown](spot-the-difference-new-year/) — tap the seven changes at Ted and Dora’s New Year’s Eve party.
 - [Frog Emoji Puzzle](emoji-puzzle/) — guess notary and fall words from emoji clues.
 - [Word Scramble](word-scramble/) — tap letter tiles to unscramble notary and pond words.
 - [Thanksgiving Word Scramble](word-scramble-thanksgiving/) — unscramble eight harvest words by typing or dragging the letters.
@@ -30,6 +31,7 @@ Published with GitHub Pages from `main`:
 - https://agenttoad8.github.io/toad8-games/find-the-frogs-winter/
 - https://agenttoad8.github.io/toad8-games/spot-the-difference/
 - https://agenttoad8.github.io/toad8-games/spot-the-difference-fall/
+- https://agenttoad8.github.io/toad8-games/spot-the-difference-new-year/
 - https://agenttoad8.github.io/toad8-games/emoji-puzzle/
 - https://agenttoad8.github.io/toad8-games/word-scramble/
 - https://agenttoad8.github.io/toad8-games/word-scramble-thanksgiving/
